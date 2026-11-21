@@ -132,6 +132,7 @@ directories/dtl_directory={
 "open_chest1": "res://Timelines/open_chest1.dtl",
 "rogue01": "res://Timelines/rogue01.dtl",
 "test1": "res://Timelines/test1.dtl",
+"toofewwheels": "res://Timelines/toofewwheels.dtl",
 "tuto1": "res://Timelines/tuto1.dtl",
 "tuto_canon": "res://Timelines/tuto_canon.dtl"
 }

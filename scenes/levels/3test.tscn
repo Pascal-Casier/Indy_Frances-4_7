@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://drxl0uk1pjpgh" path="res://scenes/mechanics/platform_game/platform_question.gd" id="17_vk2do"]
 [ext_resource type="PackedScene" uid="uid://daf3cm0603vhk" path="res://scenes/Decoration/tower_moveable.tscn" id="18_eggyd"]
 [ext_resource type="PackedScene" uid="uid://ce2da44o65p77" path="res://scenes/mechanics/lever.tscn" id="19_dv2g2"]
+[ext_resource type="PackedScene" uid="uid://doqvhkkkdxabo" path="res://scenes/UI/order_game_words.tscn" id="20_3txjq"]
 [ext_resource type="PackedScene" uid="uid://bvl7c7fifhh0a" path="res://scenes/mechanics/panneau_game_targets_letter.tscn" id="20_6y0oo"]
 [ext_resource type="PackedScene" uid="uid://d0cpjvd8m6o5a" path="res://scenes/Decoration/barrel_exploding.tscn" id="20_l70lp"]
 [ext_resource type="PackedScene" uid="uid://cb5l7o35u5kg6" path="res://scenes/mechanics/target_letter.tscn" id="21_3txjq"]
@@ -20,8 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://bd7fhi7eeil3u" path="res://scenes/Decoration/portal_game.tscn" id="22_3txjq"]
 [ext_resource type="PackedScene" uid="uid://dytj0oqhc1k16" path="res://scenes/mechanics/crate.tscn" id="22_6y0oo"]
 [ext_resource type="PackedScene" uid="uid://b8m2n1y0qk5vi" path="res://scenes/mechanics/secret_wall.tscn" id="23_exd13"]
+[ext_resource type="Script" uid="uid://bsg0um8ky0nbs" path="res://scripts/decoration/word_entry_res.gd" id="24_0g2wr"]
 [ext_resource type="Material" uid="uid://b341xpwcsinrp" path="res://assets/materials/old_brick_dungeon.tres" id="24_mc1jp"]
 [ext_resource type="PackedScene" uid="uid://bieic7y6f6fvh" path="res://scenes/Fx/fx_secret_system.tscn" id="25_1rvo2"]
+[ext_resource type="AudioStream" uid="uid://b6nfllsouo8eg" path="res://assets/sounds/dico_sounds/aliments/viande.mp3" id="25_mc1jp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t3mkv"]
 panorama = ExtResource("1_uiw71")
@@ -66,6 +69,13 @@ metadata/_custom_type_script = "uid://drxl0uk1pjpgh"
 [sub_resource type="BoxMesh" id="BoxMesh_5d3sr"]
 material = ExtResource("24_mc1jp")
 size = Vector3(3, 5, 1)
+
+[sub_resource type="Resource" id="Resource_v066p"]
+script = ExtResource("24_0g2wr")
+word_fr = "la viande"
+translation_pt = "a carne"
+audio = ExtResource("25_mc1jp")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
 
 [node name="3test" type="Node3D" unique_id=1458026864]
 
@@ -229,8 +239,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.735748, 0, 2.5191383)
 lettre = "I"
 
 [node name="Secret_wall" parent="." unique_id=1319673992 instance=ExtResource("23_exd13")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.141174, -0.9000244, -35.6492)
-door_number = 12
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.680782, -0.9000244, -25.530405)
+door_number = 9
+
+[node name="Order_game_words" parent="." unique_id=521069342 instance=ExtResource("20_3txjq")]
+transform = Transform3D(-0.21256351, 0, 0.9771473, 0, 1, 0, -0.9771473, 0, -0.21256351, -37.123875, -0.74166393, -6.089941)
+doorNbr = 9
+
+[node name="dalles" parent="Order_game_words" index="4" unique_id=1439501576]
+transform = Transform3D(0.99999994, 0, 1.4901161e-08, 0, 1, 0, -1.4901161e-08, 0, 0.99999994, 0, -0.24618435, 0)
+
+[node name="dalle" parent="Order_game_words/dalles" index="0" unique_id=681339416]
+transform = Transform3D(0.99999994, 0, 1.4901161e-08, 0, 1, 0, -1.4901161e-08, 0, 0.99999994, -1.3088675, 0, 7.5480766)
+
+[node name="dalle2" parent="Order_game_words/dalles" index="1" unique_id=1180605895]
+transform = Transform3D(0.99999994, 0, 1.4901161e-08, 0, 1, 0, -1.4901161e-08, 0, 0.99999994, 6.5610266, 0, 1.4272537)
+
+[node name="dalle3" parent="Order_game_words/dalles" index="2" unique_id=300652873]
+transform = Transform3D(0.99999994, 0, 1.4901161e-08, 0, 1, 0, -1.4901161e-08, 0, 0.99999994, 13.492324, 0, 2.935051)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1219774194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.493134, 1.5963068, 1.1808143)
@@ -250,6 +276,7 @@ mesh = SubResource("BoxMesh_5d3sr")
 door_number = 12
 target_node = NodePath("..")
 move_time = 2.0
+repeatable = true
 movement_type = 2
 move_distance = -4.0
 
@@ -257,10 +284,14 @@ move_distance = -4.0
 transform = Transform3D(2, 0, 0, 0, 3, 0, 0, 0, 1, 2.7302136, 0.66055894, 7.9081917)
 doorNbr = 7
 
+[node name="MatchWordsGame" parent="Portal_Game" index="2" unique_id=2110585878]
+vocab_entries = Array[ExtResource("24_0g2wr")]([SubResource("Resource_v066p")])
+
 [editable path="PlatformDrivable"]
 [editable path="PlatformDrivable/AnswerSlab"]
 [editable path="PlatformDrivable/AnswerSlab2"]
 [editable path="PlatformDrivable/AnswerSlab3"]
 [editable path="PlatformDrivable/PlatformMoveable"]
 [editable path="PanneauGameTargetsLetter"]
+[editable path="Order_game_words"]
 [editable path="Portal_Game"]

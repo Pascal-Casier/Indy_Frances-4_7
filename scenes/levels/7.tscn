@@ -17,17 +17,26 @@
 [ext_resource type="PackedScene" uid="uid://b5mbnh8me4nbl" path="res://scenes/mechanics/plateforme_callable.tscn" id="20_8gg3f"]
 [ext_resource type="PackedScene" uid="uid://cd4s3oxccfxu3" path="res://scenes/mechanics/death_area.tscn" id="22_e0d0c"]
 [ext_resource type="MeshLibrary" uid="uid://ibjydcsilis1" path="res://meshlibs/IndyAI2TilesMeshlib.tres" id="23_0txh5"]
+[ext_resource type="Script" uid="uid://4q1e3xynu2wk" path="res://scripts/decoration/jeep_interaction.gd" id="28_q3dmg"]
 [ext_resource type="PackedScene" uid="uid://bdnmmkfrtptsy" path="res://scenes/Decoration/wheel_pickup.tscn" id="29_qcrrx"]
 [ext_resource type="PackedScene" uid="uid://daf3cm0603vhk" path="res://scenes/Decoration/tower_moveable.tscn" id="30_d00xi"]
 [ext_resource type="PackedScene" uid="uid://n4vorkcsm6f0" path="res://scenes/mechanics/phrases_puzzle.tscn" id="30_ggqok"]
+[ext_resource type="PackedScene" uid="uid://2i6a3qrq0vnb" path="res://scenes/mechanics/computer_typing_game.tscn" id="30_mk7yj"]
 [ext_resource type="PackedScene" uid="uid://7jaffeojbign" path="res://scenes/mechanics/dalle_phrase.tscn" id="31_11era"]
+[ext_resource type="PackedScene" uid="uid://bd7fhi7eeil3u" path="res://scenes/Decoration/portal_game.tscn" id="31_ggqok"]
 [ext_resource type="PackedScene" uid="uid://0drtacpdhc0u" path="res://scenes/mechanics/flipping_platform_big.tscn" id="32_11era"]
+[ext_resource type="Script" uid="uid://bsg0um8ky0nbs" path="res://scripts/decoration/word_entry_res.gd" id="32_d00xi"]
 [ext_resource type="Texture2D" uid="uid://c8ta1bne3u4vy" path="res://assets/blender/jeep_ImphenziaPixPal_BaseColor.png" id="32_vx4ev"]
+[ext_resource type="AudioStream" uid="uid://1ljqlcgxhcio" path="res://assets/sounds/quizz/maison.mp3" id="33_ju4wi"]
 [ext_resource type="PackedScene" uid="uid://dp5sdo13te42y" path="res://scenes/mechanics/button_floor.tscn" id="33_vx4ev"]
+[ext_resource type="AudioStream" uid="uid://bv2iqrntsxsus" path="res://assets/sounds/dico_sounds/house/une_chaise.mp3" id="34_xdbbr"]
+[ext_resource type="AudioStream" uid="uid://c0mchtxyfiyrx" path="res://assets/sounds/dico_sounds/house/une_table.mp3" id="35_a10ry"]
 [ext_resource type="PackedScene" uid="uid://cvhrts8s4vuy5" path="res://scenes/mechanics/stele_explications.tscn" id="35_d00xi"]
 [ext_resource type="PackedScene" uid="uid://bvl7c7fifhh0a" path="res://scenes/mechanics/panneau_game_targets_letter.tscn" id="35_q3dmg"]
 [ext_resource type="PackedScene" uid="uid://cb5l7o35u5kg6" path="res://scenes/mechanics/target_letter.tscn" id="36_a10ry"]
+[ext_resource type="AudioStream" uid="uid://brmkfr4s2ip0e" path="res://assets/sounds/dico_sounds/house/une_fenetre.mp3" id="36_ju4wi"]
 [ext_resource type="PackedScene" uid="uid://4cgryerjlel8" path="res://scenes/mechanics/canon_viseur2.tscn" id="37_qyj6j"]
+[ext_resource type="PackedScene" uid="uid://doqvhkkkdxabo" path="res://scenes/UI/order_game_words.tscn" id="37_xdbbr"]
 [ext_resource type="PackedScene" uid="uid://hq2repghfywq" path="res://scenes/mechanics/tennis_ball_bullet.tscn" id="38_32q6f"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8xjyh"]
@@ -126,6 +135,50 @@ shadow_mesh = SubResource("ArrayMesh_vqh8b")
 [sub_resource type="BoxShape3D" id="BoxShape3D_ju4wi"]
 size = Vector3(1.2790527, 0.79589844, 2.6748047)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfp77"]
+size = Vector3(6, 1, 3)
+
+[sub_resource type="Resource" id="Resource_ggqok"]
+script = ExtResource("32_d00xi")
+word_fr = "maison"
+translation_pt = "casa"
+audio = ExtResource("33_ju4wi")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_11era"]
+script = ExtResource("32_d00xi")
+word_fr = "chaise"
+translation_pt = "cadeira"
+audio = ExtResource("34_xdbbr")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_vx4ev"]
+script = ExtResource("32_d00xi")
+word_fr = "une table"
+translation_pt = "uma mesa"
+audio = ExtResource("35_a10ry")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_1rvo2"]
+script = ExtResource("32_d00xi")
+word_fr = "une fenêtre"
+translation_pt = "uma janela"
+audio = ExtResource("36_ju4wi")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_h7kgi"]
+script = ExtResource("32_d00xi")
+word_fr = "une chaise"
+translation_pt = "uma cadeira"
+audio = ExtResource("34_xdbbr")
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_xjogc"]
+script = ExtResource("32_d00xi")
+word_fr = "un magasin"
+translation_pt = "uma loja"
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
 [node name="7" type="Node3D" unique_id=1533161143]
 
 [node name="UI" parent="." unique_id=911524149 instance=ExtResource("1_qyj6j")]
@@ -144,7 +197,6 @@ transform = Transform3D(-0.81470394, -0.036465153, 0.5787294, 0.4829657, -0.5950
 shadow_enabled = true
 
 [node name="IndianaPlayer4_2" parent="." unique_id=2146724510 instance=ExtResource("2_8xjyh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.51482, 29.997114, 107.99245)
 can_double_jump = true
 
 [node name="GridMapCubes" type="GridMap" parent="." unique_id=1346985082]
@@ -162,9 +214,9 @@ metadata/_editor_floor_ = Vector3(0, 38, 0)
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 mesh_library = ExtResource("23_0txh5")
 data = {
-"cells": PackedInt32Array(131077, 7, 1048588, 131077, 9, 1048586, 131077, 10, 1048586, 131077, 11, 1048586, 131077, 12, 1048586, 131077, 13, 1048586, 131076, 13, 1048586, 131078, 13, 1048586, 131078, 14, 1048586, 131077, 14, 1048586, 131076, 14, 1048586, 131077, 18, 1048586, 131077, 19, 1048586, 131077, 20, 1048586, 131077, 22, 1048588, 131077, 25, 1048588, 131077, 28, 1048588, 196613, 28, 1048588, 196613, 25, 1048588, 262149, 28, 1048588, 327685, 28, 1048588, 393221, 28, 1048588, 393221, 31, 1048588, 393224, 31, 1048588, 393227, 31, 1048588, 393230, 31, 1048588, 196610, 28, 1048581, 196608, 28, 1048581, 262142, 24, 1048586, 262141, 24, 1048586, 262141, 23, 1048586, 262142, 23, 1048586, 196610, 26, 1048578, 262142, 26, 1048577, 262140, 23, 1048586, 262140, 24, 1048586, 262140, 22, 1048586, 262141, 22, 1048586, 262142, 22, 1048586, 196613, 23, 655371, 196615, 25, 655370, 196616, 25, 655370, 196617, 25, 655370, 196618, 25, 655370, 262148, 26, 655370, 262150, 26, 655363, 393238, 31, 10, 393239, 31, 10, 393240, 31, 10, 393242, 31, 12, 393244, 30, 10, 393245, 30, 10, 458780, 30, 10, 458781, 30, 10, 524316, 30, 10, 524317, 30, 10, 524318, 30, 10, 458782, 30, 10, 393246, 30, 10, 393248, 31, 12, 589860, 15, 12, 589860, 12, 12, 589863, 12, 12, 589863, 9, 12, 589860, 9, 12, 589857, 12, 12, 589857, 9, 12, 589850, 12, 12, 589850, 9, 12, 589860, 7, 10, 589860, 6, 10, 589860, 5, 10, 589860, 4, 10, 589861, 7, 10, 589859, 7, 10, 589861, 6, 10, 589859, 6, 10, 589860, 3, 10, 655396, 6, 0, 589862, 6, 10, 589858, 6, 10, 589862, 7, 10, 589858, 7, 10)
+"cells": PackedInt32Array(131077, 7, 1048588, 131077, 9, 1048586, 131077, 10, 10, 131077, 11, 1048586, 131077, 12, 10, 131077, 13, 1048586, 131076, 13, 1048586, 131078, 13, 1048586, 131078, 14, 1048586, 131077, 14, 1048586, 131076, 14, 1048586, 131077, 18, 1048586, 131077, 19, 1048586, 131077, 20, 1048586, 131077, 22, 1048588, 131077, 25, 1048588, 131077, 28, 1048588, 196613, 28, 1048588, 196613, 25, 1048588, 262149, 28, 1048588, 327685, 28, 1048588, 393221, 28, 1048588, 393221, 31, 1048588, 393224, 31, 1048588, 393227, 31, 1048588, 393230, 31, 1048588, 196610, 28, 1048581, 196608, 28, 1048581, 262142, 24, 1048586, 262141, 24, 1048586, 262141, 23, 1048586, 262142, 23, 1048586, 196610, 26, 1048578, 262142, 26, 1048577, 262140, 23, 1048586, 262140, 24, 1048586, 262140, 22, 1048586, 262141, 22, 1048586, 262142, 22, 1048586, 196613, 23, 655371, 196615, 25, 655370, 196616, 25, 1441802, 196617, 25, 655370, 196618, 25, 655370, 262148, 26, 655370, 262150, 26, 655363, 393238, 31, 10, 393239, 31, 1441802, 393240, 31, 10, 393242, 31, 12, 393244, 30, 10, 393245, 30, 10, 458780, 30, 10, 458781, 30, 10, 524316, 30, 10, 524317, 30, 10, 524318, 30, 10, 458782, 30, 10, 393246, 30, 10, 393248, 31, 12, 589860, 15, 12, 589860, 12, 12, 589863, 12, 12, 589863, 9, 12, 589860, 9, 12, 589857, 12, 12, 589857, 9, 12, 589850, 12, 12, 589850, 9, 12, 589860, 7, 10, 589860, 6, 10, 589860, 5, 10, 589860, 4, 10, 589861, 7, 10, 589859, 7, 10, 589861, 6, 10, 589859, 6, 10, 589860, 3, 10, 655396, 6, 0, 589862, 6, 10, 589858, 6, 10, 589862, 7, 10, 589858, 7, 10, 655396, 1, 6, 655396, 0, 6, 655396, 65535, 6, 655396, 65533, 6, 655395, 65533, 6, 655395, 65532, 6, 655396, 65532, 6, 655397, 65532, 6, 655397, 65533, 6, 655397, 65531, 6, 655396, 65531, 6, 655395, 65531, 6, 655394, 65532, 1048587, 655393, 65532, 1048586, 655392, 65533, 1048586, 655392, 65532, 1048586, 655392, 65531, 1048586, 655391, 65531, 1048586, 655391, 65532, 1048586, 655391, 65533, 1048586, 655390, 65531, 1048586, 655390, 65532, 1048586, 655390, 65533, 1048586, 655389, 65533, 1048586, 655389, 65532, 1048586, 655389, 65531, 1048586, 655388, 65531, 1048586, 655388, 65532, 1048586, 655388, 65533, 1048586, 655387, 65533, 1048586, 655387, 65532, 1048586, 655387, 65531, 1048586, 720922, 65532, 1048576, 655385, 65531, 1048586, 655386, 65531, 1048586, 655386, 65532, 1048586, 655385, 65532, 1048586, 655385, 65533, 1048586, 655386, 65533, 1048586, 655384, 65533, 1048586, 655384, 65532, 1048586, 655384, 65531, 1048586, 655383, 65531, 1048586, 655383, 65532, 1048586, 655383, 65533, 1048586, 655382, 65533, 1048586, 655382, 65532, 1048586, 655382, 65531, 1048586, 655380, 65532, 1048581, 655378, 65532, 1048581, 655375, 65524, 1048586, 655376, 65524, 1048586, 655377, 65524, 1048586, 655377, 65525, 1048586, 655376, 65525, 1048586, 655375, 65525, 1048586, 655375, 65526, 1048586, 655376, 65526, 1048586, 655377, 65526, 1048586, 655375, 65523, 1048586, 655376, 65523, 1048586, 655377, 65523, 1048586, 655377, 65522, 1048586, 655376, 65522, 1048586, 655375, 65522, 1048586, 655379, 65523, 1048586, 655378, 65523, 1048586, 655378, 65524, 1048586, 655379, 65524, 1048586, 655379, 65525, 1048586, 655378, 65525, 1048586, 720914, 65524, 1048576, 655380, 65524, 1048586, 655381, 65524, 1048586, 196613, 11, 0, 131078, 11, 10, 131076, 10, 10, 131078, 10, 10, 131078, 12, 10, 131076, 12, 10, 262152, 25, 1441792, 196617, 24, 1441802, 196617, 26, 1441802, 196616, 24, 1441802, 196616, 26, 1441802, 196615, 24, 1441802, 196615, 26, 1441802, 458774, 31, 1441792, 393239, 30, 1441802, 393238, 30, 1441802, 393239, 32, 1441802, 393238, 32, 1441802, 393238, 33, 1441802, 393238, 29, 1441802, 720921, 65521, 1441804, 720921, 65524, 1441804, 720921, 65518, 1441804, 720921, 65515, 1441804, 720921, 65512, 1441804, 655385, 65509, 1441804, 589846, 65509, 1441804, 524307, 65509, 1441804, 524307, 65506, 1441804, 524307, 65503, 1441804, 524304, 65503, 1441804, 524301, 65503, 1441804, 720919, 65524, 1441796, 655382, 65524, 1441802, 655383, 65524, 1441802, 524298, 65503, 1441804, 524295, 65503, 1441804, 524295, 65506, 1441804, 524298, 65506, 1441804, 524298, 65500, 1441804, 524295, 65500, 1441804, 524292, 65500, 1441804, 524292, 65503, 1441804, 524292, 65506, 1441804, 524292, 65509, 1441804, 524295, 65509, 1441804, 524298, 65509, 1441804, 524295, 65511, 10, 524295, 65512, 10, 524295, 65513, 10, 524294, 65513, 10, 524296, 65513, 10, 524296, 65514, 10, 524295, 65514, 10, 524294, 65514, 10, 589831, 65513, 0, 524296, 65512, 10, 524294, 65512, 10, 524295, 65515, 10, 524295, 65516, 10, 524295, 65517, 10)
 }
-metadata/_editor_floor_ = Vector3(0, 9, 0)
+metadata/_editor_floor_ = Vector3(0, 8, 0)
 
 [node name="Mechanics" type="Node3D" parent="." unique_id=1849256601]
 
@@ -181,6 +233,29 @@ automatic = false
 door_nbr = 1
 pos2 = Vector3(-15, -13, 0)
 transition_type = 1
+
+[node name="Platform_moving_stone3" parent="Mechanics" unique_id=1277308208 instance=ExtResource("18_mk7yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 7, -29)
+automatic = false
+door_nbr = 29
+pos2 = Vector3(0, 27, -38)
+time = 6.0
+transition_type = 7
+
+[node name="Platform_moving_stone4" parent="Mechanics" unique_id=1240614327 instance=ExtResource("18_mk7yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6.6195526, -22)
+automatic = false
+door_nbr = 29
+pos2 = Vector3(-22, -7, 16)
+time = 6.0
+transition_type = 7
+
+[node name="Platform_moving_stone2" parent="Mechanics" unique_id=1827185904 instance=ExtResource("18_mk7yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 46, -14)
+door_nbr = 0
+pos2 = Vector3(0, 0, -18)
+time = 4.0
+transition_type = 7
 
 [node name="Lever" parent="Mechanics" unique_id=413991403 instance=ExtResource("15_4q2w8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 17.995815, 102)
@@ -205,6 +280,7 @@ turn_off = false
 [node name="Cube_door2" parent="Mechanics" unique_id=1451785228 instance=ExtResource("17_mywtu")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 32.601795, 18, 102)
 door_number = 2
+metadata/_edit_group_ = true
 
 [node name="digicode" parent="Mechanics/Cube_door2/MeshInstance3D/StaticBody3D" parent_id_path=PackedInt32Array(1451785228, 1186080652) index="1" unique_id=1132414754]
 visible = false
@@ -212,6 +288,7 @@ visible = false
 [node name="Cube_door3" parent="Mechanics" unique_id=1540951928 instance=ExtResource("17_mywtu")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 88.60179, 30, 126)
 door_number = 4
+metadata/_edit_group_ = true
 
 [node name="digicode" parent="Mechanics/Cube_door3/MeshInstance3D/StaticBody3D" parent_id_path=PackedInt32Array(1540951928, 1186080652) index="1" unique_id=1132414754]
 visible = false
@@ -219,8 +296,25 @@ visible = false
 [node name="Cube_door4" parent="Mechanics" unique_id=741925744 instance=ExtResource("17_mywtu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145.88242, 42, 29.799221)
 door_number = 20
+metadata/_edit_group_ = true
 
 [node name="digicode" parent="Mechanics/Cube_door4/MeshInstance3D/StaticBody3D" parent_id_path=PackedInt32Array(741925744, 1186080652) index="1" unique_id=1132414754]
+visible = false
+
+[node name="Cube_door5" parent="Mechanics" unique_id=1245513538 instance=ExtResource("17_mywtu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 72.882416, 46, -46.20078)
+door_number = 21
+metadata/_edit_group_ = true
+
+[node name="digicode" parent="Mechanics/Cube_door5/MeshInstance3D/StaticBody3D" parent_id_path=PackedInt32Array(1245513538, 1186080652) index="1" unique_id=1132414754]
+visible = false
+
+[node name="Cube_door6" parent="Mechanics" unique_id=882745944 instance=ExtResource("17_mywtu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.882416, 38, -91.200775)
+door_number = 29
+metadata/_edit_group_ = true
+
+[node name="digicode" parent="Mechanics/Cube_door6/MeshInstance3D/StaticBody3D" parent_id_path=PackedInt32Array(882745944, 1186080652) index="1" unique_id=1132414754]
 visible = false
 
 [node name="PlateformeCallable" parent="Mechanics" unique_id=496102175 instance=ExtResource("20_8gg3f")]
@@ -247,7 +341,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
 [node name="swamp" parent="." unique_id=345532481 instance=ExtResource("14_11era")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -1.034915, 0)
-visible = true
 
 [node name="LetterFloor" parent="." unique_id=772868541 instance=ExtResource("16_fd21f")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 17, 13, 66)
@@ -412,6 +505,16 @@ skeleton = NodePath("")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30126953, 0)
 shape = SubResource("BoxShape3D_ju4wi")
 
+[node name="Area3D" type="Area3D" parent="deco/jeep" unique_id=6490671]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("28_q3dmg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="deco/jeep/Area3D" unique_id=760165430]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -8.414213, 1, 6.2071056)
+shape = SubResource("BoxShape3D_bfp77")
+
 [node name="PanneauGameTargetsLetter" parent="." unique_id=1918406365 instance=ExtResource("35_q3dmg")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 131.62985, 42.000004, 52.6645)
 door_nbr = 20
@@ -462,11 +565,61 @@ lettre = "A"
 transform = Transform3D(-4.371138e-08, 0, -1, 0, 1, 0, 1, 0, -4.371138e-08, 25, 0, 18.52478)
 lettre = "A"
 
+[node name="wheel_pickup" parent="." unique_id=388006212 instance=ExtResource("29_qcrrx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 43, 14)
+
+[node name="wheel_pickup3" parent="." unique_id=1064629491 instance=ExtResource("29_qcrrx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 39, -74)
+
+[node name="wheel_pickup2" parent="." unique_id=1716755274 instance=ExtResource("29_qcrrx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 47, -46)
+
+[node name="Computer_typing_game" parent="." unique_id=1796319795 instance=ExtResource("30_mk7yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 46, -53)
+
+[node name="WordTypingGame" parent="Computer_typing_game/Control" parent_id_path=PackedInt32Array(1796319795, 640006589) index="0" unique_id=1626762584]
+door_nbr = 21
+word_list = Array[String](["maison", "chaise", "table", "porte"])
+translations_pt = Array[String](["casa", "cadeira", "mesa", "porta"])
+
+[node name="Portal_Game" parent="." unique_id=1761463823 instance=ExtResource("31_ggqok")]
+transform = Transform3D(-2.0806621e-07, 0, -0.9999999, 0, 7.7440004, 0, 4.76, 0, -4.3711385e-08, 104, 50, -14)
+
+[node name="MatchWordsGame" parent="Portal_Game" index="2" unique_id=2110585878]
+vocab_entries = Array[ExtResource("32_d00xi")]([SubResource("Resource_ggqok"), SubResource("Resource_11era"), SubResource("Resource_vx4ev")])
+
+[node name="Portal_Game2" parent="." unique_id=1452790371 instance=ExtResource("31_ggqok")]
+transform = Transform3D(-2.0806621e-07, 0, -0.9999999, 0, 7.7440004, 0, 4.76, 0, -4.3711385e-08, 150, 30, 106)
+
+[node name="MatchWordsGame" parent="Portal_Game2" index="2" unique_id=2110585878]
+vocab_entries = Array[ExtResource("32_d00xi")]([SubResource("Resource_1rvo2"), SubResource("Resource_h7kgi"), SubResource("Resource_xjogc")])
+
+[node name="Order_game_words" parent="." unique_id=521069342 instance=ExtResource("37_xdbbr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20, 38, -126)
+door_nb = 29
+
+[node name="dalles" parent="Order_game_words" index="4" unique_id=1439501576]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -20, 0, 9.999998)
+
+[node name="dalle" parent="Order_game_words/dalles" index="0" unique_id=681339416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+
+[node name="dalle2" parent="Order_game_words/dalles" index="1" unique_id=1180605895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+
+[connection signal="body_entered" from="deco/jeep/Area3D" to="deco/jeep/Area3D" method="_on_body_entered"]
+
 [editable path="Mechanics/Cube_door"]
 [editable path="Mechanics/Cube_door2"]
 [editable path="Mechanics/Cube_door3"]
 [editable path="Mechanics/Cube_door4"]
+[editable path="Mechanics/Cube_door5"]
+[editable path="Mechanics/Cube_door6"]
 [editable path="petit_panneau"]
 [editable path="Computer_jungle"]
 [editable path="Phrases_puzzle"]
 [editable path="PanneauGameTargetsLetter"]
+[editable path="Computer_typing_game"]
+[editable path="Portal_Game"]
+[editable path="Portal_Game2"]
+[editable path="Order_game_words"]

@@ -1,123 +1,149 @@
-extends Control
+extends Node
 
-signal exit
-@export var door_nb : int = -1
+@export var label_message: Label3D
+@export var largeur_max_message: float = 400.0
+@export var porte: Node
+@export var dalles: Array[Area3D]
 
-## Remplace la variable unique par une liste d'exercices
-@export var exercises: Array[TranslationExercise] = []
+@export var audio_validation: AudioStreamPlayer
+@export var audio_erreur: AudioStreamPlayer
 
-## Indice de l'exercice actuel
-var current_exercise_index: int = 0
+# Glissez ici votre ressource ListeMotsEnigme (.tres)
+@export var liste_mots: ListeMotsEnigme
+@export var longueur_sequence: int = 3
 
-## Propriété calculée pour obtenir l'exercice en cours
-var current_exercise: TranslationExercise:
-	get:
-		if current_exercise_index >= 0 and current_exercise_index < exercises.size():
-			return exercises[current_exercise_index]
-		return null
+var sequence_attendue: Array[String] = []
+var index_actuel: int = 0
+var enigme_resolue: bool = false
+var texte_indice_actuel: String = ""
+var en_erreur: bool = false
 
-@onready var french_label: Label = %FranchLabel
-@onready var answer_container: HFlowContainer = %AnswerContainer
-@onready var pool_container: HFlowContainer = %PoolContainer
-@onready var feedback_label: Label = %FeedbackLabel
-@onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
+func _ready():
+	configurer_label_message()
 
-const CORRECT_SOUND = preload("uid://born1mix6seh0")
-const INCORRECT_2 = preload("uid://c5k6jemod63hg")
-const CLICK = preload("uid://c5dh7yd3ejg5t")
+	for dalle in dalles:
+		dalle.dalle_activee.connect(_on_dalle_marchee)
 
-func _ready() -> void:
-	start_exercises()
+	initialiser_enigme()
 
-## Démarrer la série d'exercices depuis le début
-func start_exercises() -> void:
-	current_exercise_index = 0
-	%ButtonExit.hide()
-	if exercises.size() > 0:
-		setup_exercise()
-
-func setup_exercise() -> void:
-	# Nettoyage
-	clear_container(answer_container)
-	clear_container(pool_container)
-	feedback_label.text = ""
-	
-	if not current_exercise:
+func configurer_label_message():
+	if not label_message:
 		return
-	
-	french_label.text = current_exercise.french_sentence
-	
-	# Fusion de la bonne réponse et des intrus
-	var all_words: Array[String] = []
-	all_words.append_array(current_exercise.correct_tokens)
-	all_words.append_array(current_exercise.distractor_tokens)
-	
-	# Mélange aléatoire des mots
-	all_words.shuffle()
-	
-	# Création des boutons de mots dans le PoolContainer
-	for word in all_words:
-		var btn = Button.new()
-		btn.text = word
-		btn.pressed.connect(_on_word_button_pressed.bind(btn))
-		pool_container.add_child(btn)
+	label_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label_message.width = largeur_max_message
 
-func _on_word_button_pressed(btn: Button) -> void:
-	if btn.get_parent() == pool_container:
-		pool_container.remove_child(btn)
-		answer_container.add_child(btn)
-	else:
-		answer_container.remove_child(btn)
-		pool_container.add_child(btn)
+func _construire_dictionnaire_depuis_ressource() -> Dictionary:
+	var dict := {}
+	if not liste_mots:
+		return dict
 
-func _on_reset_button_pressed() -> void:
-	for child in answer_container.get_children():
-		if child is Button:
-			answer_container.remove_child(child)
-			pool_container.add_child(child)
-	feedback_label.text = ""
+	for paire in liste_mots.paires:
+		if paire != null:
+			var pt := paire.portugais.strip_edges()
+			var fr := paire.francais.strip_edges()
+			if not pt.is_empty() and not fr.is_empty():
+				dict[pt] = fr
+	return dict
 
-func _on_validate_button_pressed() -> void:
-	if not current_exercise:
+func initialiser_enigme():
+	var dictionnaire_mots := _construire_dictionnaire_depuis_ressource()
+
+	if dalles.is_empty() or dictionnaire_mots.is_empty():
+		push_warning("EnigmeManager : Aucune dalle ou ressource ListeMotsEnigme vide/manquante.")
 		return
 
-	var selected_words: Array[String] = []
-	for child in answer_container.get_children():
-		if child is Button:
-			selected_words.append(child.text)
-	
-	if selected_words == current_exercise.correct_tokens:
-		feedback_label.text = "Parfait ! Réponse correcte."
-		feedback_label.modulate = Color.MIDNIGHT_BLUE
-		audio_stream_player.stream = CORRECT_SOUND
-		audio_stream_player.play()
-		
-		# Attendre un court instant ou passer directement à la suite
-		current_exercise_index += 1
-		
-		if current_exercise_index < exercises.size():
-			# S'il reste des exercices, charger le suivant (après un petit délai optionnel)
-			await get_tree().create_timer(1.0).timeout
-			setup_exercise()
-		else:
-			# Tous les exercices sont réussis
-			show_exit_btn()
+	sequence_attendue.clear()
+	index_actuel = 0
+	enigme_resolue = false
+	en_erreur = false
+
+	var nb_mots_a_tirer = min(longueur_sequence, dalles.size())
+	nb_mots_a_tirer = min(nb_mots_a_tirer, dictionnaire_mots.size())
+
+	var cles_pt: Array = dictionnaire_mots.keys()
+	cles_pt.shuffle()
+
+	var mots_fr_requis: Array[String] = []
+	texte_indice_actuel = "Marchez sur les mots dans cet ordre :\n"
+
+	for i in range(nb_mots_a_tirer):
+		var mot_pt = str(cles_pt[i])
+		var mot_fr = str(dictionnaire_mots[mot_pt])
+
+		sequence_attendue.append(mot_fr)
+		texte_indice_actuel += str(i + 1) + ". " + mot_pt + "\n"
+
+		if not mots_fr_requis.has(mot_fr):
+			mots_fr_requis.append(mot_fr)
+
+	if label_message:
+		label_message.text = texte_indice_actuel
+
+	var mots_pour_dalles: Array[String] = mots_fr_requis.duplicate()
+
+	var autres_mots_fr: Array[String] = []
+	for valeur in dictionnaire_mots.values():
+		var mot_str = str(valeur)
+		if not mots_pour_dalles.has(mot_str) and not autres_mots_fr.has(mot_str):
+			autres_mots_fr.append(mot_str)
+
+	autres_mots_fr.shuffle()
+
+	for mot_distracteur in autres_mots_fr:
+		if mots_pour_dalles.size() >= dalles.size():
+			break
+		mots_pour_dalles.append(mot_distracteur)
+
+	var idx_secours = 0
+	var toutes_valeurs = dictionnaire_mots.values()
+	while mots_pour_dalles.size() < dalles.size() and toutes_valeurs.size() > 0:
+		mots_pour_dalles.append(str(toutes_valeurs[idx_secours % toutes_valeurs.size()]))
+		idx_secours += 1
+
+	mots_pour_dalles.shuffle()
+
+	for i in range(dalles.size()):
+		dalles[i].configurer_mot(mots_pour_dalles[i])
+		dalles[i].reinitialiser_visuel()
+
+func _on_dalle_marchee(mot_fr: String, dalle_node: Node):
+	if enigme_resolue or sequence_attendue.is_empty():
+		return
+
+	if mot_fr == sequence_attendue[index_actuel]:
+		index_actuel += 1
+		jouer_son(audio_validation)
+
+		if index_actuel >= sequence_attendue.size():
+			enigme_resolue = true
+			if label_message:
+				label_message.text = "Bravo ! La porte est ouverte."
+			if porte and porte.has_method("ouvrir"):
+				porte.ouvrir()
 	else:
-		feedback_label.text = "Incorrect, réessayez !"
-		audio_stream_player.stream = INCORRECT_2
-		audio_stream_player.play()
-		feedback_label.modulate = Color.BROWN
+		jouer_son(audio_erreur)
+		reinitialiser_progression(dalle_node)
 
-func clear_container(container: Node) -> void:
-	for child in container.get_children():
-		child.queue_free()
+func jouer_son(player: AudioStreamPlayer):
+	if player and player.stream:
+		player.play()
 
-func show_exit_btn() -> void:
-	%ButtonExit.show()
+func reinitialiser_progression(dalle_fautive: Node):
+	index_actuel = 0
+	en_erreur = true
 
-func _on_button_exit_pressed() -> void:
-	audio_stream_player.stream = CLICK
-	audio_stream_player.play()
-	hide()
-	Global.emit_open_door_gate(door_nb)
-	exit.emit()
+	for dalle in dalles:
+		if dalle != dalle_fautive:
+			dalle.reinitialiser_visuel()
+
+	if dalle_fautive and dalle_fautive.has_method("indiquer_erreur"):
+		dalle_fautive.indiquer_erreur(0.6)
+
+	if label_message:
+		label_message.text = "Mauvaise dalle ! Recommencez."
+
+	await get_tree().create_timer(1.5).timeout
+
+	if not enigme_resolue and label_message:
+		label_message.text = texte_indice_actuel
+		en_erreur = false

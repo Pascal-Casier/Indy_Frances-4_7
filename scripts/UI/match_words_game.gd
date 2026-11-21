@@ -4,13 +4,7 @@ extends Control
 signal success
 
 # --- DONNÉES DU JEU (Configurables dans l'Inspecteur) ---
-@export var vocab_pairs: Dictionary = {
-	"Bonjour": { "text": "Olá", "audio": "res://audio/bonjour.ogg" },
-	"Chat": { "text": "Gato", "audio": "" },
-	"Maison": { "text": "Casa", "audio": "res://audio/maison.ogg" },
-	"Chien": { "text": "Cachorro", "audio": "" },
-	"Soleil": { "text": "Sol", "audio": "" }
-}
+@export var vocab_entries: Array[VocabEntry] = []
 
 # --- TEXTURES DES BOUTONS ---
 @export var tex_normal: Texture2D = preload("res://assets/images/ui/btns/boutons_nl.png")
@@ -19,7 +13,7 @@ signal success
 @export var button_size: Vector2 = Vector2(220, 64)
 
 # --- SONS ---
-@export var victory_audio: String = "res://assets/sounds/sfx/yipee.mp3" # Son de victoire optionnel
+@export var victory_audio: AudioStream = preload("res://assets/sounds/sfx/yipee.mp3")
 
 # --- PARAMÈTRES VISUELS (Juice) ---
 @export var color_default: Color = Color.WHITE
@@ -38,6 +32,8 @@ var selected_left_button: TextureButton = null
 var selected_right_button: TextureButton = null
 var matched_count: int = 0
 var is_busy: bool = false
+var _translation_by_fr: Dictionary = {}
+var _audio_by_fr: Dictionary = {}
 
 func _ready() -> void:
 	if not audio_player:
@@ -45,10 +41,27 @@ func _ready() -> void:
 		add_child(audio_player)
 	setup_game()
 
+func _rebuild_lookup_tables() -> void:
+	_translation_by_fr.clear()
+	_audio_by_fr.clear()
+
+	for entry in vocab_entries:
+		if entry == null:
+			continue
+		var fr_word: String = entry.word_fr.strip_edges()
+		var pt_word: String = entry.translation_pt.strip_edges()
+		if fr_word == "" or pt_word == "":
+			continue
+		_translation_by_fr[fr_word] = pt_word
+		_audio_by_fr[fr_word] = entry.audio
+
 func setup_game() -> void:
 	matched_count = 0
 	is_busy = false
-	
+	selected_left_button = null
+	selected_right_button = null
+	_rebuild_lookup_tables()
+
 	# Nettoyer l'éventuel écran de victoire s'il existe
 	var existing_popup = get_node_or_null("VictoryPopup")
 	if existing_popup:
@@ -59,10 +72,8 @@ func setup_game() -> void:
 	for child in right_column.get_children():
 		child.queue_free()
 
-	var left_items: Array = vocab_pairs.keys()
-	var right_items: Array = []
-	for key in left_items:
-		right_items.append(vocab_pairs[key]["text"])
+	var left_items: Array = _translation_by_fr.keys()
+	var right_items: Array = _translation_by_fr.values()
 
 	left_items.shuffle()
 	right_items.shuffle()
@@ -94,32 +105,34 @@ func _create_vocab_button(text_val: String, is_left: bool) -> TextureButton:
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(lbl)
-	
+
 	btn.set_meta("id", text_val)
 	if is_left:
 		btn.pressed.connect(_on_left_button_pressed.bind(btn))
 	else:
 		btn.pressed.connect(_on_right_button_pressed.bind(btn))
-		
+
 	return btn
 
 func _on_left_button_pressed(button: TextureButton) -> void:
-	if is_busy or button.disabled: return
-	
-	var key = button.get_meta("id")
-	if vocab_pairs.has(key) and vocab_pairs[key]["audio"] != "":
-		_play_sound(vocab_pairs[key]["audio"])
+	if is_busy or button.disabled:
+		return
+
+	var key: String = button.get_meta("id")
+	if _audio_by_fr.has(key) and _audio_by_fr[key] != null:
+		_play_stream(_audio_by_fr[key])
 
 	if selected_left_button and selected_left_button != button:
 		_animate_button(selected_left_button, color_default, Vector2(1.0, 1.0))
 
 	selected_left_button = button
 	_animate_button(selected_left_button, color_selected, Vector2(1.1, 1.1))
-	
+
 	_check_match()
 
 func _on_right_button_pressed(button: TextureButton) -> void:
-	if is_busy or button.disabled: return
+	if is_busy or button.disabled:
+		return
 
 	if selected_right_button and selected_right_button != button:
 		_animate_button(selected_right_button, color_default, Vector2(1.0, 1.0))
@@ -133,113 +146,116 @@ func _check_match() -> void:
 	if selected_left_button == null or selected_right_button == null:
 		return
 
-	var left_key = selected_left_button.get_meta("id")
-	var right_text = selected_right_button.get_meta("id")
+	var left_key: String = selected_left_button.get_meta("id")
+	var right_text: String = selected_right_button.get_meta("id")
 
-	if vocab_pairs.has(left_key) and vocab_pairs[left_key]["text"] == right_text:
+	if _translation_by_fr.has(left_key) and _translation_by_fr[left_key] == right_text:
 		is_busy = true
 		matched_count += 1
-		
+
 		_animate_button(selected_left_button, color_correct, Vector2(1.2, 1.2), true)
 		_animate_button(selected_right_button, color_correct, Vector2(1.2, 1.2), true)
-		
+
 		selected_left_button.disabled = true
 		selected_right_button.disabled = true
-		
+
 		await get_tree().create_timer(anim_duration * 2).timeout
-		
+
 		_animate_button(selected_left_button, color_correct, Vector2(1.0, 1.0))
 		_animate_button(selected_right_button, color_correct, Vector2(1.0, 1.0))
-		
+
 		selected_left_button = null
 		selected_right_button = null
 		is_busy = false
 
-		if matched_count >= vocab_pairs.size():
+		if matched_count >= _translation_by_fr.size():
 			_on_game_finished()
 	else:
 		is_busy = true
-		
+
 		_animate_button(selected_left_button, color_error, Vector2(1.0, 1.0))
 		_animate_button(selected_right_button, color_error, Vector2(1.0, 1.0))
 		_shake_button(selected_left_button)
 		_shake_button(selected_right_button)
-		
+
 		await get_tree().create_timer(0.6).timeout
-		
+
 		_animate_button(selected_left_button, color_default, Vector2(1.0, 1.0))
 		_animate_button(selected_right_button, color_default, Vector2(1.0, 1.0))
-		
+
 		selected_left_button = null
 		selected_right_button = null
 		is_busy = false
 
 func _animate_button(button: TextureButton, target_color: Color, target_scale: Vector2, quick: bool = false) -> void:
-	if not is_instance_valid(button): return
+	if not is_instance_valid(button):
+		return
 	var tween = create_tween()
-	tween.set_parallel(true) 
-	
+	tween.set_parallel(true)
+
 	var duration = anim_duration
-	if quick: duration /= 2.0
-	
+	if quick:
+		duration /= 2.0
+
 	tween.tween_property(button, "modulate", target_color, duration)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(button, "scale", target_scale, duration)\
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _shake_button(button: TextureButton) -> void:
-	if not is_instance_valid(button): return
+	if not is_instance_valid(button):
+		return
 	var tween = create_tween()
 	var original_pos = button.position
 	var shake_offset = 5.0
 	var shake_time = 0.05
-	
+
 	tween.tween_property(button, "position:x", original_pos.x + shake_offset, shake_time)
 	tween.tween_property(button, "position:x", original_pos.x - shake_offset, shake_time)
 	tween.tween_property(button, "position:x", original_pos.x + shake_offset, shake_time)
 	tween.tween_property(button, "position:x", original_pos.x, shake_time)
 
-func _play_sound(audio_path: String) -> void:
-	if FileAccess.file_exists(audio_path):
-		var stream = load(audio_path)
-		if stream:
-			audio_player.stream = stream
-			audio_player.play()
+func _play_stream(stream: AudioStream) -> void:
+	if stream == null:
+		return
+	audio_player.stop()
+	audio_player.stream = stream
+	audio_player.play()
 
 func _on_game_finished() -> void:
 	# Jouer le son de victoire
-	if victory_audio != "":
-		_play_sound(victory_audio)
-		
+	if victory_audio != null:
+		_play_stream(victory_audio)
+
 	# Création dynamique d'un panneau de victoire centré
 	var popup = PanelContainer.new()
 	popup.name = "VictoryPopup"
 	popup.set_anchors_preset(Control.PRESET_CENTER)
 	popup.custom_minimum_size = Vector2(350, 180)
-	
+
 	# Conteneur vertical interne pour le texte et le bouton
 	var vbox = VBoxContainer.new()
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	vbox.add_theme_constant_override("separation", 15)
-	
+
 	var label = Label.new()
-	label.text = "🏆 BIEN JOUÉ !\nFélicitations, l'Aventurier !"
+	label.text = "🏆 BIEN JOUÈ !\nFélicitations, l'Aventurier !"
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(label)
-	
+
 	var restart_btn = Button.new()
 	restart_btn.text = "Sortir"
 	restart_btn.custom_minimum_size = Vector2(120, 40)
-	restart_btn.pressed.connect(_on_exit_button_pressed) 
-	
+	restart_btn.pressed.connect(_on_exit_button_pressed)
+
 	# Centrer le bouton de redémarrage dans la boîte
 	var center_box = CenterContainer.new()
 	center_box.add_child(restart_btn)
 	vbox.add_child(center_box)
-	
+
 	popup.add_child(vbox)
 	add_child(popup)
-	
+
 	# Animation d'apparition du popup (Zoom fluide via Tween)
 	popup.pivot_offset = popup.custom_minimum_size / 2
 	popup.scale = Vector2(0.0, 0.0)
@@ -255,4 +271,3 @@ func _on_exit_button_pressed() -> void:
 		queue_free()
 	else:
 		hide()
-		
