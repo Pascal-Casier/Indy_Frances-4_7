@@ -1497,19 +1497,19 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -7.49016, 2, -82.4799)
 door_gate_to_open_nbr = 2
 test_type = "qcm"
 
-[node name="Cube" parent="World/Mechanisms/digicode/Digicode" index="0" unique_id=687852068]
+[node name="Cube" parent="World/Mechanisms/digicode/Digicode" parent_id_path=PackedInt32Array(1693272930, 1024772998) index="0" unique_id=687852068]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 1)
 
-[node name="CollisionShape3D" parent="World/Mechanisms/digicode" index="1"]
+[node name="CollisionShape3D" parent="World/Mechanisms/digicode" index="1" unique_id=246637204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2558)
 
-[node name="PressElbl" parent="World/Mechanisms/digicode" index="2"]
+[node name="PressElbl" parent="World/Mechanisms/digicode" index="2" unique_id=1162078562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55904, 1)
 
-[node name="CastGameLetters" parent="World/Mechanisms/digicode/game1" index="0"]
+[node name="CastGameLetters" parent="World/Mechanisms/digicode/game1" parent_id_path=PackedInt32Array(1693272930, 1915657397) index="0" unique_id=1396192669]
 door_nb = 2
 
-[node name="NewQuizz" parent="World/Mechanisms/digicode/game2" index="0"]
+[node name="NewQuizz" parent="World/Mechanisms/digicode/game2" parent_id_path=PackedInt32Array(1693272930, 251851505) index="0" unique_id=562944622]
 questions = Array[ExtResource("10_030ws")]([SubResource("Resource_xnptr"), SubResource("Resource_ho3qx"), SubResource("Resource_kypx5")])
 
 [node name="digicode2" parent="World/Mechanisms" unique_id=833601813 instance=ExtResource("9_8bi03")]
@@ -1517,20 +1517,20 @@ transform = Transform3D(-8.74228e-08, 0, 2, 0, 2, 0, -2, 0, -8.74228e-08, -11.92
 door_gate_to_open_nbr = 7
 test_type = "spelling"
 
-[node name="Cube" parent="World/Mechanisms/digicode2/Digicode" index="0" unique_id=687852068]
+[node name="Cube" parent="World/Mechanisms/digicode2/Digicode" parent_id_path=PackedInt32Array(833601813, 1024772998) index="0" unique_id=687852068]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 1)
 
-[node name="CollisionShape3D" parent="World/Mechanisms/digicode2" index="1"]
+[node name="CollisionShape3D" parent="World/Mechanisms/digicode2" index="1" unique_id=246637204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2558)
 
-[node name="PressElbl" parent="World/Mechanisms/digicode2" index="2"]
+[node name="PressElbl" parent="World/Mechanisms/digicode2" index="2" unique_id=1162078562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55904, 1)
 
-[node name="CastGameLetters" parent="World/Mechanisms/digicode2/game1" index="0"]
+[node name="CastGameLetters" parent="World/Mechanisms/digicode2/game1" parent_id_path=PackedInt32Array(833601813, 1915657397) index="0" unique_id=1396192669]
 portuguese_words = Array[String](["FALAR", "SER", "TER"])
 french_words = Array[String](["PARLER", "ÊTRE", "AVOIR"])
 
-[node name="NewQuizz" parent="World/Mechanisms/digicode2/game2" index="0"]
+[node name="NewQuizz" parent="World/Mechanisms/digicode2/game2" parent_id_path=PackedInt32Array(833601813, 251851505) index="0" unique_id=562944622]
 questions = Array[ExtResource("10_030ws")]([SubResource("Resource_xnptr"), SubResource("Resource_ho3qx"), SubResource("Resource_kypx5")])
 
 [node name="Phrases_puzzle" parent="World/Mechanisms" unique_id=1930174281 instance=ExtResource("10_ggiaf")]
@@ -1539,35 +1539,23 @@ phrasePT = "ela esta aqui"
 phraseFR = "elle est ici"
 door_nbr = 3
 
-[node name="tripo_node_e57440aa-83dc-452f-99d2-6b61a3b9616a" parent="World/Mechanisms/Phrases_puzzle" index="0"]
-transform = Transform3D(-2.44793e-07, 0, -12.3972, 0, 4.87887, 0, 5.6002, 0, -5.41899e-07, 0, 0, 2)
-
-[node name="Cube" parent="World/Mechanisms/Phrases_puzzle" index="1"]
-transform = Transform3D(2.54326, 0, 0, 0, 1.34888, 0, 0, 0, 1, 0, 0, 2)
-
-[node name="lblPT1" parent="World/Mechanisms/Phrases_puzzle" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0172243, 2.41921, 2.28237)
-
-[node name="lblFR" parent="World/Mechanisms/Phrases_puzzle" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000991821, 1.45366, 2.26633)
-
-[node name="Dalle_phrase" parent="World/Mechanisms/Phrases_puzzle/dalles" index="0"]
+[node name="Dalle_phrase" parent="World/Mechanisms/Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1930174281, 2027472646) index="0" unique_id=735395751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0363641, 5.34636)
 dalle_texte = "ici"
 
-[node name="Dalle_phrase2" parent="World/Mechanisms/Phrases_puzzle/dalles" index="1"]
+[node name="Dalle_phrase2" parent="World/Mechanisms/Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1930174281, 2027472646) index="1" unique_id=1425393713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82535, -0.0363641, 5.45847)
 dalle_texte = "est"
 
-[node name="Dalle_phrase3" parent="World/Mechanisms/Phrases_puzzle/dalles" index="2" unique_id=1614991156 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase3" parent="World/Mechanisms/Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1930174281, 2027472646) index="2" unique_id=1614991156 instance=ExtResource("11_2srqd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.06335, -0.0363641, 5.45847)
 dalle_texte = "elle"
 
-[node name="Dalle_phrase4" parent="World/Mechanisms/Phrases_puzzle/dalles" index="3" unique_id=1977968095 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase4" parent="World/Mechanisms/Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1930174281, 2027472646) index="3" unique_id=1977968095 instance=ExtResource("11_2srqd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.59572, -0.0363641, 5.43231)
 dalle_texte = "il"
 
-[node name="Dalle_phrase5" parent="World/Mechanisms/Phrases_puzzle/dalles" index="4" unique_id=399696333 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase5" parent="World/Mechanisms/Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1930174281, 2027472646) index="4" unique_id=399696333 instance=ExtResource("11_2srqd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.38157, -0.0363641, 5.43231)
 dalle_texte = "suis"
 
@@ -1577,39 +1565,30 @@ phrasePT = "eles trabalham comigo"
 phraseFR = "ils travaillent avec moi"
 door_nbr = 12
 
-[node name="tripo_node_e57440aa-83dc-452f-99d2-6b61a3b9616a" parent="World/Mechanisms/Phrases_puzzle2" index="0"]
-transform = Transform3D(-2.44793e-07, 0, -12.3972, 0, 4.87887, 0, 5.6002, 0, -5.41899e-07, 0, 0, 2.2407303)
+[node name="tableau" parent="World/Mechanisms/Phrases_puzzle2" index="0" unique_id=1913320263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1034775)
 
-[node name="Cube" parent="World/Mechanisms/Phrases_puzzle2" index="1"]
-transform = Transform3D(2.54326, 0, 0, 0, 1.34888, 0, 0, 0, 1, 0, 0, 2)
-
-[node name="lblPT1" parent="World/Mechanisms/Phrases_puzzle2" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0172243, 2.41921, 2.28237)
-
-[node name="lblFR" parent="World/Mechanisms/Phrases_puzzle2" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.000991821, 1.45366, 2.26633)
-
-[node name="Dalle_phrase" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="0"]
+[node name="Dalle_phrase" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="0" unique_id=735395751]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 6, -0.0363641, 12.3464)
 dalle_texte = "travaillez"
 
-[node name="Dalle_phrase2" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="1"]
+[node name="Dalle_phrase2" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="1" unique_id=1425393713]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -6.82535, -0.0363641, 4.45847)
 dalle_texte = "avec"
 
-[node name="Dalle_phrase3" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="2" unique_id=583458594 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase3" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="2" unique_id=583458594 instance=ExtResource("11_2srqd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.06335, -0.0363641, 5.45847)
 dalle_texte = "travaillent"
 
-[node name="Dalle_phrase4" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="3" unique_id=1431163476 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase4" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="3" unique_id=1431163476 instance=ExtResource("11_2srqd")]
 transform = Transform3D(0.566205, 0, 0.824265, 0, 1, 0, -0.824265, 0, 0.566205, -17.6721, -0.0363641, 7.32344)
 dalle_texte = "il"
 
-[node name="Dalle_phrase6" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="4" unique_id=154230563 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase6" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="4" unique_id=154230563 instance=ExtResource("11_2srqd")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -21.5957, -0.0363641, 13.4323)
 dalle_texte = "ils"
 
-[node name="Dalle_phrase5" parent="World/Mechanisms/Phrases_puzzle2/dalles" index="5" unique_id=781474696 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase5" parent="World/Mechanisms/Phrases_puzzle2/dalles" parent_id_path=PackedInt32Array(1194494399, 2027472646) index="5" unique_id=781474696 instance=ExtResource("11_2srqd")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -9.31609, -0.0363641, 19.4734)
 dalle_texte = "moi"
 
@@ -2849,23 +2828,23 @@ phrasePT = "O senhor tem muitos amigos"
 phraseFR = "vous avez beaucoup d'amis"
 door_nbr = 6
 
-[node name="Dalle_phrase" parent="Phrases_puzzle/dalles" index="0"]
+[node name="Dalle_phrase" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1963204255, 2027472646) index="0" unique_id=735395751]
 transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, -5, 0.157737, 3)
 dalle_texte = "vous"
 
-[node name="Dalle_phrase2" parent="Phrases_puzzle/dalles" index="1"]
+[node name="Dalle_phrase2" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1963204255, 2027472646) index="1" unique_id=1425393713]
 transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1.5, 7, 0.191366, 2)
 dalle_texte = "ont"
 
-[node name="Dalle_phrase3" parent="Phrases_puzzle/dalles" index="2" unique_id=1903296036 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase3" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1963204255, 2027472646) index="2" unique_id=1903296036 instance=ExtResource("11_2srqd")]
 transform = Transform3D(-6.55671e-08, 0, 1.5, 0, 1, 0, -1.5, 0, -6.55671e-08, -10, 0.191366, 7)
 dalle_texte = "avez"
 
-[node name="Dalle_phrase4" parent="Phrases_puzzle/dalles" index="3" unique_id=1406367066 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase4" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1963204255, 2027472646) index="3" unique_id=1406367066 instance=ExtResource("11_2srqd")]
 transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1, 0, 1.5, 0, -6.55671e-08, 9.49982, 0.191366, 13)
 dalle_texte = "beaucoup"
 
-[node name="Dalle_phrase5" parent="Phrases_puzzle/dalles" index="4" unique_id=249897617 instance=ExtResource("11_2srqd")]
+[node name="Dalle_phrase5" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1963204255, 2027472646) index="4" unique_id=249897617 instance=ExtResource("11_2srqd")]
 transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1, 0, 1.5, 0, -6.55671e-08, 10.0474, 0.191366, 22.2164)
 dalle_texte = "d'amis"
 

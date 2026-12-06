@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ce7txoxow4jlt"]
+
+[ext_resource type="Script" uid="uid://b5ugim8xqg2g1" path="res://scripts/mechanics/progressive_area_system.gd" id="1_tgfp6"]
+[ext_resource type="Material" uid="uid://30xokpabqn78" path="res://assets/materials/old_wood.tres" id="2_3ycos"]
+[ext_resource type="Material" uid="uid://bicb4w3x73fbj" path="res://assets/blender/fantasy/materiaux/M_metal_dungeon_02.tres" id="3_sylaw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_bfp77"]
+size = Vector3(1.3, 0.097, 1.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6scqx"]
+points = PackedVector3Array(-0.65, -0.0485, -0.65, -0.65, 0.0485, -0.65, 0.65, -0.0485, -0.65, -0.65, -0.0485, 0.65, -0.65, 0.0485, 0.65, 0.65, 0.0485, -0.65, 0.65, -0.0485, 0.65, 0.65, 0.0485, 0.65)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfp77"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_bfp77"]
+material = ExtResource("3_sylaw")
+inner_radius = 0.466
+outer_radius = 0.57
+rings = 12
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bfp77"]
+material = ExtResource("3_sylaw")
+top_radius = 0.087402344
+bottom_radius = 0.087402344
+height = 0.24736328
+
+[node name="progressive_area_system" type="Area3D" unique_id=129421258 node_paths=PackedStringArray("roue")]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_tgfp6")
+roue = NodePath("roue")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=31843426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45141602, 0)
+mesh = SubResource("BoxMesh_bfp77")
+surface_material_override/0 = ExtResource("2_3ycos")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=739080840]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.17064989, -1.1060181)
+mesh = SubResource("BoxMesh_bfp77")
+surface_material_override/0 = ExtResource("2_3ycos")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=994424905]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1957070866]
+shape = SubResource("ConvexPolygonShape3D_6scqx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=10147664]
+shape = SubResource("BoxShape3D_bfp77")
+
+[node name="roue" type="Node3D" parent="." unique_id=1849059843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21227586, -1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="roue" unique_id=204197920]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_bfp77")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="roue/MeshInstance3D" unique_id=371713554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100161314, -0.49629536)
+mesh = SubResource("CylinderMesh_bfp77")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2127780252]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46476364, 0.87768114, -1.0054321)
+visible = false
+text = "E"
+font_size = 65
+outline_size = 23

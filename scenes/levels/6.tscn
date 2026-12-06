@@ -1,4 +1,4 @@
-[gd_scene load_steps=274 format=3 uid="uid://cpe5siupsv2ji"]
+[gd_scene format=3 uid="uid://cpe5siupsv2ji"]
 
 [ext_resource type="PackedScene" uid="uid://cc33ysgujnadg" path="res://scenes/UI/ui.tscn" id="1_31qf3"]
 [ext_resource type="PackedScene" uid="uid://cd4s3oxccfxu3" path="res://scenes/mechanics/death_area.tscn" id="1_it0rf"]
@@ -74,6 +74,7 @@
 [ext_resource type="Texture2D" uid="uid://bxppttjib33ic" path="res://assets/images/ui/dico/personnes/un-policier-100x100.png" id="65_4a06e"]
 [ext_resource type="AudioStream" uid="uid://cgrqob0htdcg7" path="res://assets/images/ui/dico/personnes/un_policier.mp3" id="66_1dcko"]
 [ext_resource type="PackedScene" uid="uid://bpadv8xxuwbvd" path="res://scenes/mechanics/portal.tscn" id="74_sf8p7"]
+[ext_resource type="PackedScene" uid="uid://cdh4n3w6khtik" path="res://scenes/mechanics/checkpoint.tscn" id="75_hqq4i"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_xc80l"]
 panorama = ExtResource("2_3lgme")
@@ -91,15 +92,11 @@ glow_enabled = true
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_vc6cq"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -107,23 +104,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_04ist"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 1, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_asw7i"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -131,15 +122,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_cxcx4"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -147,15 +134,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_po15y"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -163,15 +147,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_dr0y3"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 6, 0, -22, 6, 0, -22, 0, 6, 1, 0, 6, 1, 6, 6, -22, 6, 6, -22, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -179,9 +160,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_byelx"]
 script = ExtResource("10_mhb6s")
@@ -222,15 +200,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_a16nj"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -238,23 +212,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_rtncl"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 1)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_2ihb0"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -262,15 +230,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_a7q8b"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -278,15 +242,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_iefq3"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -294,15 +255,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 4, 2, 1, 5, 6, 3, 2, 4, 7, 5, 1, 0, 7, 6, 4, 5, 7, 0, 3, 6)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_43mdx"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, -22, 0, 0, 1, 0, 0, 1, 6, 0, -22, 6, 19, 1, 6, 19, 1, 0, 19, -22, 6, 19, -22, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -310,9 +268,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_327m4"]
 script = ExtResource("10_mhb6s")
@@ -353,15 +308,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_n04x5"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -369,23 +320,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_xyemn"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 1, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_0n0io"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -393,15 +338,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_yyhnx"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -409,15 +350,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_1gwj7"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -425,15 +363,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_mmye2"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 4, 0, 0, 4, 1, 0, 0, 1, 0, 0, 0, 6, 4, 0, 6, 4, 1, 6, 0, 1, 6, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -441,9 +376,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_uupj3"]
 script = ExtResource("10_mhb6s")
@@ -484,15 +416,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_r6hct"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -500,23 +428,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_q00n2"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 1, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_c1ui0"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -524,15 +446,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_u0gd3"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -540,15 +458,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_std6l"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -556,15 +471,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 4, 2, 1, 5, 6, 3, 2, 4, 7, 5, 1, 0, 7, 6, 4, 5, 7, 0, 3, 6)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_ljoir"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 0, 0, 0, 4, 0, 0, 4, 1, 0, 0, 1, 8, 4, 1, 8, 4, 0, 8, 0, 1, 8, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -572,9 +484,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_jiqjg"]
 script = ExtResource("10_mhb6s")
@@ -615,15 +524,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_r5ykk"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -631,23 +536,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_prj6l"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 1, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_talvd"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -655,15 +554,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_q5y61"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -671,15 +566,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_q18qn"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -687,15 +579,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_sf8p7"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 4, 0, 0, 4, 10, 0, 0, 10, 0, 0, 0, 1, 4, 0, 1, 4, 10, 1, 0, 10, 1, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -703,9 +592,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_0g2p8"]
 script = ExtResource("10_mhb6s")
@@ -746,15 +632,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_khm1a"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -762,23 +644,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_oaw8v"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 1, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_v1v0p"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -786,15 +662,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_8un4l"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -802,15 +674,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_4a06e"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -818,15 +687,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_1dcko"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 4, 0, 0, 4, 0, 0, 0, 4, 1, 0, 4, 1, 4, 4, 0, 4, 4, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -834,9 +700,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_5sa00"]
 script = ExtResource("10_mhb6s")
@@ -877,15 +740,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_wu6uc"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -893,23 +752,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_ltbsr"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 1, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_i6ayg"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -917,15 +770,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_xt7sc"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -933,15 +782,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_vgl78"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -949,15 +795,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_ouljd"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-16, 10, 0, -16, 10, 4, -16, 0, 4, -16, 0, 0, 1, 10, 0, 1, 10, 4, 1, 0, 4, 1, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -965,9 +808,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_pfn0r"]
 script = ExtResource("10_mhb6s")
@@ -1008,15 +848,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_qtli1"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1024,23 +860,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_dwdgj"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 1, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_x7c1g"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1048,15 +878,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_4uur4"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1064,15 +890,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_kbe6c"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1080,15 +903,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_f3opt"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 5, 0, 0, 5, 6, 0, -22, 6, 0, -22, 0, 1, 5, 0, 1, 5, 6, 1, -22, 6, 1, -22, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1096,9 +916,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_uyrgg"]
 script = ExtResource("10_mhb6s")
@@ -1139,15 +956,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_glb1y"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1155,23 +968,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_8hnt8"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 1, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_l0bl3"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1179,15 +986,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_wpwsu"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1195,15 +998,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_yeifu"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1211,15 +1011,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_xr350"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 16, 0, -25, 16, 0, -25, 0, 18, 1, 0, 18, 1, 16, 18, -25, 16, 18, -25, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1227,9 +1024,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_yu0ws"]
 script = ExtResource("10_mhb6s")
@@ -1270,15 +1064,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_ax3vl"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1286,23 +1076,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_x5u6v"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 1, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_dwooe"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1310,15 +1094,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_okla8"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1326,15 +1106,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_33ni8"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1342,15 +1119,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_gyw4n"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 26, 0, -25, 26, 0, -25, 0, 66, 1, 0, 66, 1, 26, 66, -25, 26, 66, -25, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1358,9 +1132,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_1rt77"]
 script = ExtResource("10_mhb6s")
@@ -1401,15 +1172,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_q8lm5"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1417,23 +1184,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_vh3y5"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_54rrs"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1441,15 +1202,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_biyr8"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1457,15 +1214,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_unxn5"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1473,15 +1227,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_lk17u"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 4, 1, 0, 4, 1, 1, 4, 0, 1, 4, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1489,9 +1240,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_sklw1"]
 script = ExtResource("10_mhb6s")
@@ -1532,15 +1280,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_4gese"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1548,23 +1292,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_bl6l1"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 1, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_71cg7"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1572,15 +1310,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_i04m5"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1588,15 +1322,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_4nyeq"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1604,15 +1335,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_t8umj"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 6, 0, 0, 6, 2, 0, 0, 2, 0, 0, 0, 2, 6, 0, 2, 6, 2, 2, 0, 2, 2, 0, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1620,9 +1348,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_00bni"]
 script = ExtResource("10_mhb6s")
@@ -1663,15 +1388,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_y6rcq"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1679,23 +1400,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_hyf6e"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_sbwjh"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1703,15 +1418,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_csghc"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1719,15 +1430,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_r33q0"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1735,15 +1443,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 4, 3, 2, 5, 6, 5, 2, 1, 0, 3, 4, 7, 6, 7, 4, 5, 0, 7, 6, 1)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_glewp"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 0, 0, 0, 0, 2, 2, 0, 2, 2, 0, 0, 2, 6, 0, 2, 6, 2, 0, 6, 2, 0, 6, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1751,9 +1456,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_8gu6q"]
 script = ExtResource("10_mhb6s")
@@ -1794,15 +1496,11 @@ face_vertex_data = {
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_h80vq"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1810,23 +1508,17 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 0, 0)
 name = &"material_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_uhmfy"]
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_nq72y"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0)
 name = &"uv_transform"
-category = ""
 data_type = 8
 stride = 6
 
@@ -1834,15 +1526,11 @@ stride = 6
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(1, 1, 1, 1, 1, 1)
 name = &"visible"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_07nls"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
 name = &"color"
-category = ""
 data_type = 4
 stride = 4
 
@@ -1850,15 +1538,12 @@ stride = 4
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5)
 name = &"face_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_njbdd"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(-1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1)
 name = &"normal"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1866,15 +1551,12 @@ stride = 3
 script = ExtResource("8_0bgan")
 data = PackedInt32Array(0, 1, 2, 3, 7, 6, 5, 4, 1, 0, 4, 5, 2, 1, 5, 6, 3, 2, 6, 7, 0, 3, 7, 4)
 name = &"vertex_index"
-category = ""
 data_type = 1
-stride = 1
 
 [sub_resource type="Resource" id="Resource_bt8e2"]
 script = ExtResource("9_my386")
 data = PackedFloat32Array(0, 1, 0, 0, 1, 4, 0, -1, 4, 0, -1, 0, 2, 1, 0, 2, 1, 4, 2, -1, 4, 2, -1, 0)
 name = &"position"
-category = ""
 data_type = 6
 stride = 3
 
@@ -1882,9 +1564,6 @@ stride = 3
 script = ExtResource("7_bl2v8")
 data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0)
 name = &"selected"
-category = ""
-data_type = 0
-stride = 1
 
 [sub_resource type="Resource" id="Resource_xptbt"]
 script = ExtResource("10_mhb6s")
@@ -2020,31 +1699,32 @@ photo = ExtResource("65_4a06e")
 sound = ExtResource("66_1dcko")
 metadata/_custom_type_script = "uid://wmb1hst8sn54"
 
-[node name="6" type="Node3D"]
+[node name="6" type="Node3D" unique_id=1317624375]
 
-[node name="UI" parent="." instance=ExtResource("1_31qf3")]
+[node name="UI" parent="." unique_id=634222761 instance=ExtResource("1_31qf3")]
 potion_icon_is_visible = false
 mots_trouves_is_visible = false
 
-[node name="base" type="Node3D" parent="."]
+[node name="base" type="Node3D" parent="." unique_id=1456753832]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="base"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="base" unique_id=1557830887]
 transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="base"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="base" unique_id=1988601542]
 environment = SubResource("Environment_3suty")
 
-[node name="DeathArea" parent="base" instance=ExtResource("1_it0rf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.989, 0)
+[node name="DeathArea" parent="base" unique_id=1489385991 instance=ExtResource("1_it0rf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -19.989, 97)
 
-[node name="IndianaPlayer4_2" parent="." instance=ExtResource("2_8ksl3")]
+[node name="IndianaPlayer4_2" parent="." unique_id=1362622310 instance=ExtResource("2_8ksl3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71, 22, 97)
 has_found_whip = true
 can_double_jump = true
 
-[node name="gridmaps" type="Node3D" parent="."]
+[node name="gridmaps" type="Node3D" parent="." unique_id=1000351934]
 
-[node name="GridMapGroundBasic" type="GridMap" parent="gridmaps"]
+[node name="GridMapGroundBasic" type="GridMap" parent="gridmaps" unique_id=1508548100]
 mesh_library = ExtResource("5_euiwt")
 cell_center_y = false
 data = {
@@ -2052,7 +1732,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 10, 0)
 
-[node name="GridMapFences" type="GridMap" parent="gridmaps"]
+[node name="GridMapFences" type="GridMap" parent="gridmaps" unique_id=760996792]
 mesh_library = ExtResource("16_3lgme")
 cell_center_y = false
 data = {
@@ -2060,7 +1740,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 10, 0)
 
-[node name="GridMapIndyTiles" type="GridMap" parent="gridmaps"]
+[node name="GridMapIndyTiles" type="GridMap" parent="gridmaps" unique_id=233008016]
 mesh_library = ExtResource("7_le3qs")
 cell_center_x = false
 cell_center_y = false
@@ -2070,7 +1750,7 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 8, 0)
 
-[node name="GridMapIndyWalls" type="GridMap" parent="gridmaps"]
+[node name="GridMapIndyWalls" type="GridMap" parent="gridmaps" unique_id=999635815]
 mesh_library = ExtResource("8_1gwj7")
 cell_center_y = false
 data = {
@@ -2078,170 +1758,170 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 4, 0)
 
-[node name="Gates" type="Node3D" parent="."]
+[node name="Gates" type="Node3D" parent="." unique_id=601472024]
 
-[node name="Gate_stone" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone" parent="Gates" unique_id=162717275 instance=ExtResource("11_0bgan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.36582)
 door_number = 1
 
-[node name="Gate_stone2" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone2" parent="Gates" unique_id=116001609 instance=ExtResource("11_0bgan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 10, 25.7592)
 door_number = 2
 
-[node name="Gate_stone3" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone3" parent="Gates" unique_id=1982312174 instance=ExtResource("11_0bgan")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 12, 44.0058)
 door_number = 3
 
-[node name="Gate_stone4" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone4" parent="Gates" unique_id=1955087421 instance=ExtResource("11_0bgan")]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -71, 20.0152, 84.0058)
 door_number = 4
 switch_id = "door_04"
 
-[node name="Gate_stone5" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone5" parent="Gates" unique_id=645667993 instance=ExtResource("11_0bgan")]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -67, 12.0152, 51.0058)
 door_number = 5
 switch_id = "door_05"
 
-[node name="Gate_stone6" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone6" parent="Gates" unique_id=1318575934 instance=ExtResource("11_0bgan")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -71, 20.0152, 145.006)
 door_number = 9
 switch_id = "00"
 
-[node name="Gate_stone7" parent="Gates" instance=ExtResource("11_0bgan")]
+[node name="Gate_stone7" parent="Gates" unique_id=1981093162 instance=ExtResource("11_0bgan")]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, -55, 16.0266, 202.006)
 door_number = 10
 switch_id = "00"
 
-[node name="Interuptores" type="Node3D" parent="."]
+[node name="Interuptores" type="Node3D" parent="." unique_id=1841129434]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -67, 12.0152, 51.0058)
 
-[node name="Interuptor" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor" parent="Interuptores" unique_id=1301145888 instance=ExtResource("12_my386")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 64.2943, -10.4049, -48.0604)
 door_nbr = 1
 switch_id = "0"
 
-[node name="Interuptor4" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor4" parent="Interuptores" unique_id=1014635952 instance=ExtResource("12_my386")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 58.9943, -10.4049, -44.0604)
 
-[node name="Interuptor2" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor2" parent="Interuptores" unique_id=2128554832 instance=ExtResource("12_my386")]
 transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 57.6443, 0.3693, -24.799)
 switch_id = "lift_00"
 
-[node name="Interuptor3" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor3" parent="Interuptores" unique_id=1580820691 instance=ExtResource("12_my386")]
 transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, 28.079, -0.5421, -25.0698)
 switch_id = "lift_00"
 
-[node name="Interuptor5" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor5" parent="Interuptores" unique_id=1919027143 instance=ExtResource("12_my386")]
 transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 25.079, 10.4579, 63.0339)
 door_nbr = 0
 switch_id = "lift3"
 
-[node name="Interuptor6" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor6" parent="Interuptores" unique_id=1962133423 instance=ExtResource("12_my386")]
 transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, -2.90882, 10.4579, 91.0339)
 door_nbr = 0
 switch_id = "lift4"
 
-[node name="Interuptor7" parent="Interuptores" instance=ExtResource("12_my386")]
+[node name="Interuptor7" parent="Interuptores" unique_id=909503067 instance=ExtResource("12_my386")]
 transform = Transform3D(-2.18557e-07, 0, 1, 0, 1, 0, -1, 0, -2.18557e-07, -19.9088, -1.5421, 98.0339)
 door_nbr = 0
 switch_id = "lift4"
 
-[node name="cyclops" type="Node3D" parent="."]
+[node name="cyclops" type="Node3D" parent="." unique_id=109006142]
 
-[node name="block1" type="Node3D" parent="cyclops"]
+[node name="block1" type="Node3D" parent="cyclops" unique_id=141716324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -1, -3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_byelx")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_0" type="Node3D" parent="cyclops"]
+[node name="Block_0" type="Node3D" parent="cyclops" unique_id=1975615157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -1, 3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_327m4")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_1" type="Node3D" parent="cyclops"]
+[node name="Block_1" type="Node3D" parent="cyclops" unique_id=1773839861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_uupj3")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_3" type="Node3D" parent="cyclops"]
+[node name="Block_3" type="Node3D" parent="cyclops" unique_id=236515]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_jiqjg")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_2" type="Node3D" parent="cyclops"]
+[node name="Block_2" type="Node3D" parent="cyclops" unique_id=192564634]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_0g2p8")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_4" type="Node3D" parent="cyclops"]
+[node name="Block_4" type="Node3D" parent="cyclops" unique_id=957507581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -1, 9)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_5sa00")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_5" type="Node3D" parent="cyclops"]
+[node name="Block_5" type="Node3D" parent="cyclops" unique_id=1187973780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 9)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_pfn0r")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_6" type="Node3D" parent="cyclops"]
+[node name="Block_6" type="Node3D" parent="cyclops" unique_id=1307775992]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -1, 3)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_uyrgg")
 materials = Array[Material]([ExtResource("10_bl2v8")])
 
-[node name="Block_7" type="Node3D" parent="cyclops"]
+[node name="Block_7" type="Node3D" parent="cyclops" unique_id=2035024043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 19, 112)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_yu0ws")
 materials = Array[Material]([ExtResource("17_mmye2")])
 
-[node name="Block_8" type="Node3D" parent="cyclops"]
+[node name="Block_8" type="Node3D" parent="cyclops" unique_id=1139232082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 19, 128)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_1rt77")
 materials = Array[Material]([ExtResource("17_mmye2")])
 
-[node name="Block_9" type="Node3D" parent="cyclops"]
+[node name="Block_9" type="Node3D" parent="cyclops" unique_id=265592011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 19, 111)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_sklw1")
 materials = Array[Material]([ExtResource("17_mmye2")])
 
-[node name="Block_10" type="Node3D" parent="cyclops"]
+[node name="Block_10" type="Node3D" parent="cyclops" unique_id=1529413263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 20, 141)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_00bni")
 materials = Array[Material]([ExtResource("19_uupj3")])
 
-[node name="Block_12" type="Node3D" parent="cyclops"]
+[node name="Block_12" type="Node3D" parent="cyclops" unique_id=1040499410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 20, 147)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_8gu6q")
 materials = Array[Material]([ExtResource("19_uupj3")])
 
-[node name="Block_11" type="Node3D" parent="cyclops"]
+[node name="Block_11" type="Node3D" parent="cyclops" unique_id=1376188492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 25, 143)
 script = ExtResource("6_xmsj2")
 mesh_vector_data = SubResource("Resource_xptbt")
 materials = Array[Material]([ExtResource("19_uupj3")])
 
-[node name="mechanics" type="Node3D" parent="."]
+[node name="mechanics" type="Node3D" parent="." unique_id=1125897502]
 
-[node name="LiftCube" parent="mechanics" instance=ExtResource("13_my386")]
+[node name="LiftCube" parent="mechanics" unique_id=1505618337 instance=ExtResource("13_my386")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 9, 3, 15)
 move_distance = 4.0
 move_direction = Vector3(0, -1, 0)
 callable_by_switch = true
 auto_come_back = true
 
-[node name="LiftCube2" parent="mechanics" instance=ExtResource("13_my386")]
+[node name="LiftCube2" parent="mechanics" unique_id=1320066188 instance=ExtResource("13_my386")]
 transform = Transform3D(1, 0, -2.13163e-14, 0, 1, 0, 2.13163e-14, 0, 1, -11, 9, 23)
 switch_id = "lift_00"
 move_distance = 25.0
@@ -2249,7 +1929,7 @@ move_duration = 4.0
 move_direction = Vector3(-1, 0, 0)
 callable_by_switch = true
 
-[node name="LiftCube3" parent="mechanics" instance=ExtResource("13_my386")]
+[node name="LiftCube3" parent="mechanics" unique_id=1743156698 instance=ExtResource("13_my386")]
 transform = Transform3D(1, 0, -2.13163e-14, 0, 1, 0, 2.13163e-14, 0, 1, -39, 19, 109)
 switch_id = "lift3"
 door_nbr = 7
@@ -2258,7 +1938,7 @@ move_duration = 4.0
 move_direction = Vector3(-1, 0, 0)
 callable_by_switch = true
 
-[node name="LiftCube4" parent="mechanics" instance=ExtResource("13_my386")]
+[node name="LiftCube4" parent="mechanics" unique_id=817325493 instance=ExtResource("13_my386")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -74, 19, 145)
 switch_id = "lift4"
 door_nbr = 8
@@ -2267,34 +1947,34 @@ move_duration = 3.0
 move_direction = Vector3(0, -1, 0)
 callable_by_switch = true
 
-[node name="Gate_breakable" parent="mechanics" instance=ExtResource("16_pre7j")]
+[node name="Gate_breakable" parent="mechanics" unique_id=1619372701 instance=ExtResource("16_pre7j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, 29)
 
-[node name="ComputerNumbers" parent="mechanics" instance=ExtResource("18_yybrb")]
+[node name="ComputerNumbers" parent="mechanics" unique_id=632371248 instance=ExtResource("18_yybrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 12, 35)
 my_sound_list = Array[AudioStream]([ExtResource("19_dncnu"), ExtResource("20_n04x5")])
 my_answers = Array[String](["8", "16"])
 door_nbr = 2
 
-[node name="ComputerNumbers2" parent="mechanics" instance=ExtResource("18_yybrb")]
+[node name="ComputerNumbers2" parent="mechanics" unique_id=487329603 instance=ExtResource("18_yybrb")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -34.9945, 10, 44.9)
 my_sound_list = Array[AudioStream]([ExtResource("21_0n0io"), ExtResource("22_xyemn")])
 my_answers = Array[String](["21", "69"])
 door_nbr = 3
 
-[node name="ComputerNumbers3" parent="mechanics" instance=ExtResource("18_yybrb")]
+[node name="ComputerNumbers3" parent="mechanics" unique_id=1432406655 instance=ExtResource("18_yybrb")]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -74.9945, 22, 76.9)
 my_sound_list = Array[AudioStream]([ExtResource("23_feyiu"), ExtResource("24_hm3sd"), ExtResource("25_yyhnx"), ExtResource("26_1gwj7")])
 my_answers = Array[String](["207", "545", "6271", "82812"])
 door_nbr = 4
 
-[node name="ComputerNumbers4" parent="mechanics" instance=ExtResource("18_yybrb")]
+[node name="ComputerNumbers4" parent="mechanics" unique_id=1651318821 instance=ExtResource("18_yybrb")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -68.6916, 13.7212, 50.3388)
 my_sound_list = Array[AudioStream]([ExtResource("27_mmye2"), ExtResource("28_yuhno"), ExtResource("29_uupj3")])
 my_answers = Array[String](["75", "84", "99"])
 door_nbr = 5
 
-[node name="canon_viseur3" parent="mechanics" instance=ExtResource("41_hm3sd")]
+[node name="canon_viseur3" parent="mechanics" unique_id=1009582471 instance=ExtResource("41_hm3sd")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -75.7625, 19.9904, 101.241)
 bullet_speed = 50.0
 limit_number_shoot = true
@@ -2302,11 +1982,11 @@ max_number_bullets = 20
 bullet_scene = ExtResource("42_yyhnx")
 sensibilite_souris = 0.03
 
-[node name="Target3" parent="mechanics/canon_viseur3" instance=ExtResource("43_1gwj7")]
+[node name="Target3" parent="mechanics/canon_viseur3" unique_id=1701367880 instance=ExtResource("43_1gwj7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.35546, -0.00194931, -28.8504)
 door_number = 7
 
-[node name="Computer_jungle" parent="mechanics" instance=ExtResource("36_q18qn")]
+[node name="Computer_jungle" parent="mechanics" unique_id=1424894797 instance=ExtResource("36_q18qn")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -55, 16, 212)
 payant = true
 
@@ -2314,153 +1994,153 @@ payant = true
 door_nbr = 10
 questions = Array[ExtResource("37_sf8p7")]([SubResource("Resource_ik4ou"), SubResource("Resource_5trdl"), SubResource("Resource_si0te"), SubResource("Resource_kx1q2"), SubResource("Resource_awpqb")])
 
-[node name="Traps" type="Node3D" parent="."]
+[node name="Traps" type="Node3D" parent="." unique_id=2107967316]
 transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, -67, 12.0152, 51.0058)
 
-[node name="SwiperTrapRuins" parent="Traps" instance=ExtResource("19_yybrb")]
+[node name="SwiperTrapRuins" parent="Traps" unique_id=339896598 instance=ExtResource("19_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 76, -8.0152, -16.0058)
 
-[node name="SwiperTrapRuins2" parent="Traps" instance=ExtResource("19_yybrb")]
+[node name="SwiperTrapRuins2" parent="Traps" unique_id=1073072495 instance=ExtResource("19_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 12, -0.0151997, 119.994)
 
-[node name="SpikeTrap" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap" parent="Traps" unique_id=920909828 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 33, -6.0152, -13.0058)
 
-[node name="SpikeTrap2" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap2" parent="Traps" unique_id=995813329 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 31, -6.0152, -13.0058)
 
-[node name="SpikeTrap3" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap3" parent="Traps" unique_id=1415477086 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 29, -6.0152, -13.0058)
 
-[node name="SpikeTrap4" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap4" parent="Traps" unique_id=1943160663 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 33, -6.0152, -11.0058)
 
-[node name="SpikeTrap5" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap5" parent="Traps" unique_id=375497842 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 31, -6.0152, -11.0058)
 
-[node name="SpikeTrap6" parent="Traps" instance=ExtResource("20_31qf3")]
+[node name="SpikeTrap6" parent="Traps" unique_id=326861296 instance=ExtResource("20_31qf3")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 29, -6.0152, -11.0058)
 
-[node name="slash_trap_stone" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone" parent="Traps" unique_id=1756715343 instance=ExtResource("21_7v44q")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 18, -0.0151997, -9.0058)
 
-[node name="slash_trap_stone2" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone2" parent="Traps" unique_id=155303697 instance=ExtResource("21_7v44q")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 13, -0.0151997, -9.0058)
 
-[node name="slash_trap_stone3" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone3" parent="Traps" unique_id=2142244525 instance=ExtResource("21_7v44q")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 8, -0.0151997, -9.0058)
 
-[node name="slash_trap_stone4" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone4" parent="Traps" unique_id=2057690466 instance=ExtResource("21_7v44q")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 5.6073, -0.0151997, -5.0058)
 
-[node name="slash_trap_stone5" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone5" parent="Traps" unique_id=1427771568 instance=ExtResource("21_7v44q")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 10.6073, -0.0151997, -5.0058)
 
-[node name="slash_trap_stone6" parent="Traps" instance=ExtResource("21_7v44q")]
+[node name="slash_trap_stone6" parent="Traps" unique_id=460633297 instance=ExtResource("21_7v44q")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 15.6073, -0.0151997, -5.0058)
 
-[node name="BearTrap" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap" parent="Traps" unique_id=660731883 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 1, 3.9848, 13.9942)
 
-[node name="BearTrap3" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap3" parent="Traps" unique_id=1599718171 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -4, 3.9848, -37.0058)
 
-[node name="BearTrap4" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap4" parent="Traps" unique_id=770567441 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -4, 3.9848, -39.0058)
 
-[node name="BearTrap5" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap5" parent="Traps" unique_id=73907268 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -6, 3.9848, -39.0058)
 
-[node name="BearTrap6" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap6" parent="Traps" unique_id=1742473775 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -6, 3.9848, -37.0058)
 
-[node name="BearTrap7" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap7" parent="Traps" unique_id=744215064 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 3.9848, -37.0058)
 
-[node name="BearTrap8" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap8" parent="Traps" unique_id=1360553648 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 3.9848, -39.0058)
 
-[node name="BearTrap9" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap9" parent="Traps" unique_id=409947743 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -2, 3.9848, -39.0058)
 
-[node name="BearTrap10" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap10" parent="Traps" unique_id=135211724 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -2, 3.9848, -37.0058)
 
-[node name="BearTrap11" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap11" parent="Traps" unique_id=1625121327 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 3.9848, -41.0058)
 
-[node name="BearTrap12" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap12" parent="Traps" unique_id=438234023 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 3.9848, -35.0058)
 
-[node name="BearTrap13" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap13" parent="Traps" unique_id=1232124938 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -2, 3.9848, -35.0058)
 
-[node name="BearTrap14" parent="Traps" instance=ExtResource("22_g5p1u")]
+[node name="BearTrap14" parent="Traps" unique_id=1316349115 instance=ExtResource("22_g5p1u")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -2, 3.9848, -41.0058)
 
-[node name="spike_floor_trap" parent="Traps" instance=ExtResource("23_yybrb")]
+[node name="spike_floor_trap" parent="Traps" unique_id=424888291 instance=ExtResource("23_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 8, -0.0151997, 5.9942)
 auto = true
 interval = 2
 
-[node name="spike_floor_trap2" parent="Traps" instance=ExtResource("23_yybrb")]
+[node name="spike_floor_trap2" parent="Traps" unique_id=1180561913 instance=ExtResource("23_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 8, -0.0151997, 9.9942)
 auto = true
 interval = 1
 
-[node name="spike_floor_trap3" parent="Traps" instance=ExtResource("23_yybrb")]
+[node name="spike_floor_trap3" parent="Traps" unique_id=1905506576 instance=ExtResource("23_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 4, -0.0151997, 5.9942)
 auto = true
 interval = 2
 
-[node name="spike_floor_trap4" parent="Traps" instance=ExtResource("23_yybrb")]
+[node name="spike_floor_trap4" parent="Traps" unique_id=1126758533 instance=ExtResource("23_yybrb")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 4, -0.0151997, 9.9942)
 auto = true
 interval = 2
 
-[node name="swiper_trap" parent="Traps" instance=ExtResource("28_l320b")]
+[node name="swiper_trap" parent="Traps" unique_id=472602711 instance=ExtResource("28_l320b")]
 transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, -6, -2.0152, -19.0058)
 
-[node name="swiper_trap2" parent="Traps" instance=ExtResource("28_l320b")]
+[node name="swiper_trap2" parent="Traps" unique_id=2122005770 instance=ExtResource("28_l320b")]
 transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -6, -2.0152, -12.0058)
 
-[node name="Platform_rotation" parent="Traps" instance=ExtResource("45_hqq4i")]
+[node name="Platform_rotation" parent="Traps" unique_id=1190858302 instance=ExtResource("45_hqq4i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 138)
 
-[node name="Wheel_of_Pain" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain" parent="Traps" unique_id=432681548 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(0.9, 0, -1.06581e-14, 0, 1, 0, 9.59229e-15, 0, 1, 4.26324e-14, -0.0151997, 125.994)
 
-[node name="Wheel_of_Pain2" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain2" parent="Traps" unique_id=83459616 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(0.9, 0, -1.06581e-14, 0, 1, 0, 9.59229e-15, 0, 1, -3.19743e-14, -0.0151997, 132.994)
 speed_multiplier = 1.3
 
-[node name="Wheel_of_Pain3" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain3" parent="Traps" unique_id=845694166 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(0.9, 0, -1.06581e-14, 0, 1, 0, 9.59229e-15, 0, 1, -1.06581e-13, -0.0151997, 139.994)
 speed_multiplier = 0.9
 
-[node name="Wheel_of_Pain4" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain4" parent="Traps" unique_id=1472120324 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(-0.9, 0, 8.74228e-08, 0, 1, 0, -7.86805e-08, 0, -1, -1.81188e-13, -0.0151997, 146.994)
 speed_multiplier = 1.1
 
-[node name="Wheel_of_Pain5" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain5" parent="Traps" unique_id=1222867713 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(-0.9, 0, -8.74228e-08, 0, 1, 0, 7.86805e-08, 0, -1, 24, -0.0151997, 146.994)
 
-[node name="Wheel_of_Pain6" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain6" parent="Traps" unique_id=1193142687 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(-0.9, 0, -8.74228e-08, 0, 1, 0, 7.86805e-08, 0, -1, 24, -0.0151997, 139.994)
 speed_multiplier = 1.3
 
-[node name="Wheel_of_Pain7" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain7" parent="Traps" unique_id=237085670 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(-0.9, 0, -8.74228e-08, 0, 1, 0, 7.86805e-08, 0, -1, 24, -0.0151997, 132.994)
 speed_multiplier = 0.9
 
-[node name="Wheel_of_Pain8" parent="Traps" instance=ExtResource("46_sf8p7")]
+[node name="Wheel_of_Pain8" parent="Traps" unique_id=1987006893 instance=ExtResource("46_sf8p7")]
 transform = Transform3D(0.9, 0, -1.06581e-14, 0, 1, 0, 1.66977e-14, 0, 1, 24, -0.0151997, 125.994)
 speed_multiplier = 1.1
 
-[node name="Panneaux" type="Node3D" parent="."]
+[node name="Panneaux" type="Node3D" parent="." unique_id=488112367]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14, 4, 24)
 
-[node name="Panneau_affiche" parent="Panneaux" instance=ExtResource("33_ug3xx")]
+[node name="Panneau_affiche" parent="Panneaux" unique_id=843203249 instance=ExtResource("33_ug3xx")]
 son = ExtResource("25_pg7dg")
 text1 = "[center][b][u]LES NOMBRES EN FRANÇAIS (0–20)[/u][/b][/center]
 
@@ -2490,7 +2170,7 @@ text2 = "[b]2. Les nombres de 11 à 20[/b]
 19 = dix-neuf [diz-nœf]  
 20 = vingt [vã]  "
 
-[node name="Panneau_affiche2" parent="Panneaux" instance=ExtResource("33_ug3xx")]
+[node name="Panneau_affiche2" parent="Panneaux" unique_id=1341884328 instance=ExtResource("33_ug3xx")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -8, 6, 50)
 son = ExtResource("26_hnwg2")
 text1 = "[b][u]1. Les dizaines principales[/u][/b]
@@ -2518,7 +2198,7 @@ On combine : dizaine + nombre
 • Pas de [color=red]\"et\"[/color] avec les autres nombres  
 → 22, 23, 24..."
 
-[node name="Panneau_affiche3" parent="Panneaux" instance=ExtResource("33_ug3xx")]
+[node name="Panneau_affiche3" parent="Panneaux" unique_id=2146156247 instance=ExtResource("33_ug3xx")]
 transform = Transform3D(1, 0, -1.58932e-08, 0, 1, 0, 1.58932e-08, 0, 1, -11, 12, 78)
 son = ExtResource("38_kbcye")
 text1 = "[b][u]1. Les nombres de 70 à 79[/u][/b]
@@ -2557,7 +2237,7 @@ text2 = "[b][u]2. Les nombres de 80 à 89[/u][/b]
 98 = quatre-vingt-dix-huit [katrə-vã diz-uit]  
 99 = quatre-vingt-dix-neuf [katrə-vã diz-nœf]  "
 
-[node name="Panneau_affiche4" parent="Panneaux" instance=ExtResource("33_ug3xx")]
+[node name="Panneau_affiche4" parent="Panneaux" unique_id=1345482175 instance=ExtResource("33_ug3xx")]
 transform = Transform3D(-5.96046e-08, 0, -1, 0, 1, 0, 1, 0, -5.96046e-08, 50, 12, 71)
 son = ExtResource("27_hnwg2")
 text1 = "[b][u]100 et les centaines[/u][/b]s
@@ -2584,63 +2264,70 @@ text2 = "[b][u]Former les nombres[/u][/b]
 2596 = deux mille cinq cent quatre-vingt-seize [dø mil sank sã katʁə-vã sèz]
 ..."
 
-[node name="PanneauDico" parent="Panneaux" instance=ExtResource("41_n04x5")]
+[node name="PanneauDico" parent="Panneaux" unique_id=397175396 instance=ExtResource("41_n04x5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 15.998, 79.7122)
 
 [node name="DictionnaryPanel" parent="Panneaux/PanneauDico" index="2"]
 title = "Dictionnaire : les personnes"
 resource_list = Array[ExtResource("48_prj6l")]([SubResource("Resource_x7ajy"), SubResource("Resource_11reo"), SubResource("Resource_v8ra0"), SubResource("Resource_61kpd"), SubResource("Resource_2hpt4"), SubResource("Resource_s5u86"), SubResource("Resource_5epxy"), SubResource("Resource_xsc8k"), SubResource("Resource_lnvh0")])
 
-[node name="Phrases_puzzle" parent="." instance=ExtResource("48_yuhno")]
+[node name="Phrases_puzzle" parent="." unique_id=1395924556 instance=ExtResource("48_yuhno")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -37, 20, 151.386)
 phrasePT = "eu vou abrir uma janela"
 phraseFR = "je vais ouvrir une fenêtre"
 door_nbr = 9
 
-[node name="Dalle_phrase" parent="Phrases_puzzle/dalles" index="0"]
+[node name="Dalle_phrase" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="0" unique_id=735395751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 3)
 dalle_texte = "je"
 
-[node name="Dalle_phrase2" parent="Phrases_puzzle/dalles" index="1"]
+[node name="Dalle_phrase2" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="1" unique_id=1425393713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 3)
 dalle_texte = "vais"
 
-[node name="Dalle_phrase3" parent="Phrases_puzzle/dalles" index="2" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase3" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="2" unique_id=1801612899 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 3)
 dalle_texte = "ouvrir"
 
-[node name="Dalle_phrase4" parent="Phrases_puzzle/dalles" index="3" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase4" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="3" unique_id=1740452714 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, 3)
 dalle_texte = "une"
 
-[node name="Dalle_phrase5" parent="Phrases_puzzle/dalles" index="4" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase5" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="4" unique_id=1349514834 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9, 0, 3)
 dalle_texte = "fenêtre"
 
-[node name="Dalle_phrase6" parent="Phrases_puzzle/dalles" index="5" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase6" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="5" unique_id=1950376796 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 3)
 dalle_texte = "chaise"
 
-[node name="Dalle_phrase7" parent="Phrases_puzzle/dalles" index="6" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase7" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="6" unique_id=1513415046 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 0, 3)
 dalle_texte = "fermer"
 
-[node name="Dalle_phrase8" parent="Phrases_puzzle/dalles" index="7" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase8" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="7" unique_id=1482589176 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 3)
 dalle_texte = "va"
 
-[node name="Dalle_phrase9" parent="Phrases_puzzle/dalles" index="8" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase9" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="8" unique_id=614981998 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0, 3)
 dalle_texte = "veux"
 
-[node name="Dalle_phrase10" parent="Phrases_puzzle/dalles" index="9" instance=ExtResource("49_uupj3")]
+[node name="Dalle_phrase10" parent="Phrases_puzzle/dalles" parent_id_path=PackedInt32Array(1395924556, 2027472646) index="9" unique_id=2032614314 instance=ExtResource("49_uupj3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0, 3)
 dalle_texte = "un"
 
-[node name="portal" parent="." instance=ExtResource("74_sf8p7")]
+[node name="portal" parent="." unique_id=1037064636 instance=ExtResource("74_sf8p7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55, 20.0122, 182)
 next_level = 7
 
+[node name="Checkpoint" parent="." unique_id=964642880 instance=ExtResource("75_hqq4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 10, 19)
+
+[node name="Checkpoint2" parent="." unique_id=1853200114 instance=ExtResource("75_hqq4i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71, 21, 97)
+
+[editable path="base/DeathArea"]
 [editable path="mechanics/Computer_jungle"]
 [editable path="Panneaux/PanneauDico"]
 [editable path="Phrases_puzzle"]

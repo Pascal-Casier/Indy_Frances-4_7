@@ -3,6 +3,19 @@
 [ext_resource type="Theme" uid="uid://bi4rcj4yme2le" path="res://Themes/dropdownTheme.tres" id="1_dpim6"]
 [ext_resource type="Script" uid="uid://cyanhnkglvcav" path="res://scripts/UI/match_words_game.gd" id="1_rfg15"]
 [ext_resource type="Texture2D" uid="uid://dc1bafiw7cee8" path="res://assets/images/bgds/words_matching-removebg.png" id="3_dpim6"]
+[ext_resource type="Script" uid="uid://bsg0um8ky0nbs" path="res://scripts/decoration/word_entry_res.gd" id="3_pmy4x"]
+
+[sub_resource type="Resource" id="Resource_s63kn"]
+script = ExtResource("3_pmy4x")
+word_fr = "table"
+translation_pt = "mesa"
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
+
+[sub_resource type="Resource" id="Resource_wrgrs"]
+script = ExtResource("3_pmy4x")
+word_fr = "chaise"
+translation_pt = "cadeira"
+metadata/_custom_type_script = "uid://bsg0um8ky0nbs"
 
 [node name="MatchWordsGame" type="Control" unique_id=2110585878]
 layout_mode = 3
@@ -13,28 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_dpim6")
 script = ExtResource("1_rfg15")
-vocab_pairs = {
-"Bonjour": {
-"audio": "res://assets/sounds/dialogues/phrases/salutations/bonjour.wav",
-"text": "Olá"
-},
-"Chat": {
-"audio": "",
-"text": "Gato"
-},
-"Chien": {
-"audio": "",
-"text": "Cachorro"
-},
-"Maison": {
-"audio": "res://audio/maison.ogg",
-"text": "Casa"
-},
-"Soleil": {
-"audio": "",
-"text": "Sol"
-}
-}
+vocab_entries = Array[ExtResource("3_pmy4x")]([SubResource("Resource_s63kn"), SubResource("Resource_wrgrs")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=546826789]
 layout_mode = 1
