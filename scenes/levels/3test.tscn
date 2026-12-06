@@ -25,8 +25,8 @@
 [ext_resource type="Material" uid="uid://b341xpwcsinrp" path="res://assets/materials/old_brick_dungeon.tres" id="24_mc1jp"]
 [ext_resource type="PackedScene" uid="uid://bieic7y6f6fvh" path="res://scenes/Fx/fx_secret_system.tscn" id="25_1rvo2"]
 [ext_resource type="AudioStream" uid="uid://b6nfllsouo8eg" path="res://assets/sounds/dico_sounds/aliments/viande.mp3" id="25_mc1jp"]
-[ext_resource type="PackedScene" uid="uid://ce7txoxow4jlt" path="res://scenes/mechanics/progressive_area_system.tscn" id="26_mc1jp"]
-[ext_resource type="AudioStream" uid="uid://ojjju8kulb8x" path="res://assets/sounds/sfx/RockSlidingLoop.mp3" id="27_1rvo2"]
+[ext_resource type="PackedScene" uid="uid://qaju12kiusx0" path="res://scenes/mechanics/porte_progressive/porte_progressive.tscn" id="26_1rvo2"]
+[ext_resource type="PackedScene" uid="uid://30i06scsy373" path="res://scenes/mechanics/porte_progressive/interruptor_wheel_progressive.tscn" id="27_h7kgi"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t3mkv"]
 panorama = ExtResource("1_uiw71")
@@ -288,19 +288,17 @@ doorNbr = 7
 [node name="MatchWordsGame" parent="Portal_Game" index="2" unique_id=2110585878]
 vocab_entries = Array[ExtResource("24_0g2wr")]([SubResource("Resource_v066p")])
 
-[node name="progressive_area_system" parent="." unique_id=129421258 node_paths=PackedStringArray("porte", "son") instance=ExtResource("26_mc1jp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.279524, -0.39999962, 3.4884055)
-porte = NodePath("../porte_progressive")
-hauteur = 5.0
-duree_fermeture = 3.0
-son = NodePath("../porte_progressive/AudioStreamPlayer3D")
+[node name="Porte_progressive" parent="." unique_id=973008787 node_paths=PackedStringArray("interrupteurs") instance=ExtResource("26_1rvo2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.541687, -0.9000001, -1.8730555)
+interrupteurs = [NodePath("../Interruptor_progressive"), NodePath("../Interruptor_progressive2")]
+hauteur = 4.0
+duree_fermeture = 5.0
 
-[node name="porte_progressive" type="MeshInstance3D" parent="." unique_id=416173100]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.33739, 1.5963068, -0.87573195)
-mesh = SubResource("BoxMesh_5d3sr")
+[node name="Interruptor_progressive" parent="." unique_id=731893454 instance=ExtResource("27_h7kgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.603928, -0.40008408, 3.824258)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="porte_progressive" unique_id=1831857782]
-stream = ExtResource("27_1rvo2")
+[node name="Interruptor_progressive2" parent="." unique_id=722569026 instance=ExtResource("27_h7kgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.562735, -0.40008408, -3.0775263)
 
 [editable path="PlatformDrivable"]
 [editable path="PlatformDrivable/AnswerSlab"]

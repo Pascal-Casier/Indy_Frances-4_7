@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://0pihyc415e5p"]
 
 [ext_resource type="Texture2D" uid="uid://7tqus2c12awf" path="res://assets/blender/terrapoly_plain_4_Plain 1 Colour.png" id="1_ld7ur"]
-[ext_resource type="PackedScene" uid="uid://f6yv4winbe7u" path="res://scenes/characters/IndianaPlayer_4_2_Player.tscn" id="2_6du8p"]
+[ext_resource type="PackedScene" uid="uid://bwb2qcuxddqt6" path="res://scenes/jeep/jeep.tscn" id="3_6du8p"]
 [ext_resource type="Material" uid="uid://30xokpabqn78" path="res://assets/materials/old_wood.tres" id="3_jhcj7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5feck"]
@@ -197,7 +197,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="AuxScene" type="Node3D" parent="." unique_id=1376944881]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -144.33087, -23.461401, 27.426817)
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, -144.33087, -23.461401, 27.426817)
 
 [node name="TerraPoly" type="Node3D" parent="AuxScene" unique_id=485992548]
 
@@ -239,4 +239,5 @@ surface_material_override/0 = ExtResource("3_jhcj7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AuxScene/TerraPoly/Roads/Road 1 Bridges/StaticBody3D" unique_id=26163768]
 shape = SubResource("ConcavePolygonShape3D_5lg73")
 
-[node name="IndianaPlayer4_2" parent="." unique_id=2146724510 instance=ExtResource("2_6du8p")]
+[node name="Jeep" parent="." unique_id=372991098 instance=ExtResource("3_6du8p")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 115, 17, -27)

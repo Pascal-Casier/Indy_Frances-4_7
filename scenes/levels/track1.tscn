@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://dtr4jadj7jqtf"]
 
-[ext_resource type="Texture2D" uid="uid://ctatvmv0r4ulh" path="res://assets/images/bgds/skygen-plaine1.png" id="1_akrjo"]
+[ext_resource type="Texture2D" uid="uid://cqtpq07as6kps" path="res://assets/images/bgds/SkygenDesert1Swampy.jpg" id="1_dgxfb"]
 [ext_resource type="PackedScene" uid="uid://tncgqraj72l3" path="res://assets/blender/road2.glb" id="2_duslb"]
 [ext_resource type="PackedScene" uid="uid://bwb2qcuxddqt6" path="res://scenes/jeep/jeep.tscn" id="2_u8uci"]
 [ext_resource type="PackedScene" uid="uid://svutgn46h232" path="res://scenes/Race/oil_patch.tscn" id="3_u8uci"]
 [ext_resource type="PackedScene" uid="uid://d0icckwo68dyr" path="res://scenes/Race/mud_area.tscn" id="5_akrjo"]
 [ext_resource type="PackedScene" uid="uid://2vq3eftt67xb" path="res://scenes/mechanics/mine.tscn" id="6_j2lnm"]
 [ext_resource type="PackedScene" uid="uid://bdrodvvqwxb02" path="res://scenes/Race/race_arch.tscn" id="7_belsu"]
+[ext_resource type="PackedScene" uid="uid://d0cpjvd8m6o5a" path="res://scenes/Decoration/barrel_exploding.tscn" id="8_dgxfb"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_8xjyh"]
-panorama = ExtResource("1_akrjo")
+panorama = ExtResource("1_dgxfb")
 
 [sub_resource type="Sky" id="Sky_8xjyh"]
 sky_material = SubResource("PanoramaSkyMaterial_8xjyh")
@@ -31,13 +32,6 @@ environment = SubResource("Environment_j2lnm")
 
 [node name="Jeep" parent="." unique_id=372991098 instance=ExtResource("2_u8uci")]
 transform = Transform3D(0.2882531, 0, -0.9575543, 0, 1, 0, 0.9575543, 0, 0.2882531, 0, 0.48742676, 0)
-steering_angle = 35.0
-steering_angle_min = 15.0
-grip_strength = 3.0
-brake_drag = 0.0
-body_tilt_strength = 0.6
-camera_smoothness = 3.0
-fov_max = 75.0
 
 [node name="road2" parent="." unique_id=219846561 instance=ExtResource("2_duslb")]
 transform = Transform3D(5, 0, 0, 0, 6.667, 0, 0, 0, 5, 0, -1.2930298, 0)
@@ -63,14 +57,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.069313, -0.9651489, -15.91
 rayon_detection = 0.6
 
 [node name="RaceArch" parent="." unique_id=342215945 instance=ExtResource("7_belsu")]
-transform = Transform3D(0.23396282, 0, -1.6838235, 0, 1.7, 0, 1.6838235, 0, 0.23396282, 16.330078, -0.6897836, -1.8793335)
-mots = Array[String](["pomme", "fraise", "table"])
-correct_word = 2
+transform = Transform3D(1.0445297, 0, -1.3412527, 0, 1.7000003, 0, 1.3412527, 0, 1.0445297, 52.33008, -0.6897836, -13.8793335)
+
+[node name="trigger_area" parent="RaceArch" index="6" unique_id=1917000909]
+transform = Transform3D(0.86602545, 0, -0.5, 0, 1.0000001, 0, 0.5, 0, 0.86602545, -6.4664397, 0, 17.877071)
 
 [node name="RaceArch2" parent="." unique_id=1632292966 instance=ExtResource("7_belsu")]
 transform = Transform3D(0.55786216, 0, 1.6058613, 0, 1.7000003, 0, -1.6058613, 0, 0.55786216, -8.520997, -0.6897836, -112.374374)
-mots = Array[String](["banane", "orange", "chaise"])
-correct_word = 2
+
+[node name="Barrel_exploding" parent="." unique_id=1518421325 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, -28)
+
+[node name="Barrel_exploding2" parent="." unique_id=916291067 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, -71)
+
+[node name="Barrel_exploding3" parent="." unique_id=540398616 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, -71)
+
+[node name="Barrel_exploding4" parent="." unique_id=186766966 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, -71)
+
+[node name="Barrel_exploding5" parent="." unique_id=330588753 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 1.2588191, 0, -107.96593)
+
+[node name="Barrel_exploding6" parent="." unique_id=830401315 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 1, 0, -107)
+
+[node name="Barrel_exploding7" parent="." unique_id=1281993870 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 0.7411809, 0, -106.03407)
+
+[node name="Barrel_exploding8" parent="." unique_id=1610902608 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2.258819, 0, -110.96593)
+
+[node name="Barrel_exploding9" parent="." unique_id=1215316391 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 2, 0, -110)
+
+[node name="Barrel_exploding10" parent="." unique_id=382593602 instance=ExtResource("8_dgxfb")]
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 1.7411809, 0, -109.03407)
 
 [editable path="RaceArch"]
 [editable path="RaceArch2"]

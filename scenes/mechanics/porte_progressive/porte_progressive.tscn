@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://qaju12kiusx0"]
+
+[ext_resource type="Script" uid="uid://gumj8i8srabv" path="res://scripts/mechanics/porte_progressive.gd" id="1_4wjnm"]
+[ext_resource type="Material" uid="uid://b341xpwcsinrp" path="res://assets/materials/old_brick_dungeon.tres" id="1_inp2a"]
+[ext_resource type="AudioStream" uid="uid://ojjju8kulb8x" path="res://assets/sounds/sfx/RockSlidingLoop.mp3" id="2_4wjnm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fw4io"]
+material = ExtResource("1_inp2a")
+size = Vector3(3, 5, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f18u0"]
+points = PackedVector3Array(-1.5, -2.5, -0.5, -1.5, -2.5, 0.5, -1.5, 2.5, -0.5, 1.5, -2.5, -0.5, 1.5, -2.5, 0.5, -1.5, 2.5, 0.5, 1.5, 2.5, -0.5, 1.5, 2.5, 0.5)
+
+[node name="Porte_progressive" type="AnimatableBody3D" unique_id=973008787 node_paths=PackedStringArray("son")]
+script = ExtResource("1_4wjnm")
+son = NodePath("porte_progressive/AudioStreamPlayer3D")
+
+[node name="porte_progressive" type="MeshInstance3D" parent="." unique_id=1847919011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_fw4io")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="porte_progressive" unique_id=822473124]
+stream = ExtResource("2_4wjnm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2116270146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("ConvexPolygonShape3D_f18u0")

@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://csnv8ct0oca5" path="res://scenes/Race/exploding_barrel_spilled.tscn" id="4_xdc8b"]
 [ext_resource type="Texture2D" uid="uid://ffk3vjy7obu" path="res://assets/images/textures/156.JPG" id="5_siyc3"]
 [ext_resource type="PackedScene" uid="uid://dg6t3ltlufqnv" path="res://scenes/Race/fire_hydrant.tscn" id="5_wu7pc"]
-[ext_resource type="Texture2D" uid="uid://i28h6jkjm6ur" path="res://assets/images/textures/Lava.png" id="6_bqdcu"]
+[ext_resource type="Texture2D" uid="uid://c31it0swpbosm" path="res://assets/blender/road2_Asset 6.png" id="6_66p1y"]
 [ext_resource type="PackedScene" uid="uid://do2umbbjacqx0" path="res://scenes/Race/plastic_barrier.tscn" id="6_xdc8b"]
 [ext_resource type="PackedScene" uid="uid://dq2mhfbqphvp7" path="res://scenes/Race/race_health.tscn" id="8_xw7b6"]
 [ext_resource type="PackedScene" uid="uid://bdrodvvqwxb02" path="res://scenes/Race/race_arch.tscn" id="9_wo7rs"]
@@ -38,7 +38,7 @@ render_priority = 0
 shader = ExtResource("3_1gfbc")
 shader_parameter/ground_texture = ExtResource("5_siyc3")
 shader_parameter/cliff_texture = ExtResource("4_66p1y")
-shader_parameter/top_texture = ExtResource("6_bqdcu")
+shader_parameter/top_texture = ExtResource("6_66p1y")
 shader_parameter/top_min_height = 10.0
 shader_parameter/top_height_blend = 0.0
 shader_parameter/slope_threshold = 0.4610000218975

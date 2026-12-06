@@ -18,6 +18,9 @@ class_name Jeep2
 @onready var timer_node: Timer = %Timer
 @onready var time_lbl: Label = %TimeLbl
 @onready var audio_brake: AudioStreamPlayer3D = $AudioStreamBrake
+@onready var muzzle: Marker3D = %muzzle
+@onready var shoot_audio_stream_player: AudioStreamPlayer = %ShootAudioStreamPlayer
+
 var turbo_bar: ProgressBar                # Jauge de turbo (optionnelle, voir _ready)
 var turbo_ready_sound: AudioStreamPlayer  # Son "prêt" (optionnel)
 var turbo_particles: GPUParticles3D       # Effet de flamme/étincelles au déclenchement (optionnel)
@@ -68,6 +71,10 @@ var default_friction: float
 @export var turbo_fov_kick: float = 8.0       ## Degrés de FOV ajoutés pendant le boost (effet "vitesse")
 @export var turbo_shake_strength: float = 0.03 ## Intensité du tremblement caméra pendant le boost
 
+@export_group("Canon")
+@export var bullet_speed: float = 25.0
+@export var bullet_scene: PackedScene  # Glisse ton scène de balle ici
+
 # ============================================================
 # VARIABLES INTERNES (non exportées)
 # ============================================================
@@ -100,6 +107,7 @@ var turbo_gauge: float = 0.0     # 0.0 (vide) à 1.0 (pleine)
 var turbo_ready: bool = false    # true dès que la jauge atteint 1.0
 var was_drifting: bool = false   # état du drift à la frame précédente (pour détecter la fin du drift)
 
+var can_fire : bool = true
 # ============================================================
 # INITIALISATION
 # ============================================================
@@ -388,3 +396,29 @@ func stop() -> void:
 func start_timer(total_time: float) -> void:
 	timer_node.wait_time = total_time
 	timer_node.start()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump") and can_fire:
+		fire()
+
+		
+func fire() -> void:
+	if bullet_scene:
+		# Instancier la balle
+		var bullet = bullet_scene.instantiate()
+		
+		# Positionner la balle au point de tir
+		bullet.global_transform = muzzle.global_transform
+		
+		# Ajouter à la scène
+		get_tree().root.add_child(bullet)
+		
+		# Appliquer une force (selon la direction du canon)
+		if bullet is RigidBody3D:
+			var direction = global_transform.basis.z
+			bullet.linear_velocity = direction * bullet_speed
+		shoot_audio_stream_player.play()
+		can_fire = false
+		await get_tree().create_timer(0.5).timeout
+		can_fire = true
+		
