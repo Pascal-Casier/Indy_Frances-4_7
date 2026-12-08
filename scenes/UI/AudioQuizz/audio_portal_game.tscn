@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dpw14sndlr5lp"]
+
+[ext_resource type="Shader" uid="uid://b5ok14js3fbha" path="res://shaders/portal_cube.gdshader" id="1_gmfxx"]
+[ext_resource type="Script" uid="uid://ptgd6n738acg" path="res://scripts/UI/AudioQuizz/audio_portal_game.gd" id="1_h31xf"]
+[ext_resource type="PackedScene" uid="uid://kaxcrq6hvqmm" path="res://scenes/UI/AudioQuizz/audio_game_duolingo.tscn" id="3_cpm8s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ewg1"]
+render_priority = 0
+shader = ExtResource("1_gmfxx")
+shader_parameter/color_core = Color(0.94062644, 0.827421, 0.068220414, 1)
+shader_parameter/color_mid = Color(0.55, 0.15, 1, 1)
+shader_parameter/color_edge = Color(0.05, 0.75, 1, 1)
+shader_parameter/speed = 1.6450000781375
+shader_parameter/twist = 3.0
+shader_parameter/arms = 8.0
+shader_parameter/noise_scale = 2.6950001042625
+shader_parameter/cube_half_size = 0.99
+shader_parameter/tunnel_depth = 1.77200008417
+shader_parameter/core_size = 2.2230000818424998
+shader_parameter/frame_width = 0.150000007125
+shader_parameter/intensity = 1.89600009006
+shader_parameter/rim_power = 4.6150001954625
+shader_parameter/alpha_base = 0.454000021565
+
+[sub_resource type="BoxMesh" id="BoxMesh_h31xf"]
+size = Vector3(1, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfp77"]
+size = Vector3(1, 2, 0.1)
+
+[node name="Audio_portal_Game" type="Area3D" unique_id=599613317]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_h31xf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=908040080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0159297, 0)
+material_override = SubResource("ShaderMaterial_0ewg1")
+mesh = SubResource("BoxMesh_h31xf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=404953298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9983611, 0)
+shape = SubResource("BoxShape3D_bfp77")
+
+[node name="Audio_game_duolingo" parent="." unique_id=1459793010 instance=ExtResource("3_cpm8s")]
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="success" from="Audio_game_duolingo" to="." method="_on_audio_game_duolingo_success"]

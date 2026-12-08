@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://kaxcrq6hvqmm"]
+
+[ext_resource type="Texture2D" uid="uid://b8mnk15dbmrs7" path="res://assets/images/bgds/phrasemakerUIfull.jpg" id="1_2f6ns"]
+[ext_resource type="Theme" uid="uid://b11u7fpsxsopb" path="res://Themes/cast_game_theme.tres" id="1_8u6hy"]
+[ext_resource type="Script" uid="uid://buj13bmb076c" path="res://scripts/UI/AudioQuizz/audio_game_duolingo.gd" id="1_pnlk0"]
+[ext_resource type="AudioStream" uid="uid://cl2e7l4h86vgj" path="res://assets/sounds/dialogues/phrases/salutations/conversation.wav" id="2_1x2x0"]
+[ext_resource type="Script" uid="uid://tv824ytufeuw" path="res://scripts/UI/AudioQuizz/audio_quiz_question_res.gd" id="3_8u6hy"]
+[ext_resource type="LabelSettings" uid="uid://5uvjtc7g5o5i" path="res://Themes/new_label_settings1.tres" id="6_dlut5"]
+[ext_resource type="Theme" uid="uid://cqxapjn44ubta" path="res://Themes/medievalTheme2.tres" id="7_8x8fw"]
+
+[sub_resource type="Resource" id="Resource_b30by"]
+script = ExtResource("3_8u6hy")
+trigger_time = 1.5
+question = "il a chaud"
+answers = Array[String](["Vrai", "Faux"])
+correct_index = 1
+metadata/_custom_type_script = "uid://tv824ytufeuw"
+
+[sub_resource type="Resource" id="Resource_1x2x0"]
+script = ExtResource("3_8u6hy")
+trigger_time = 3.0
+question = "il a faim"
+answers = Array[String](["vrai", "faux"])
+metadata/_custom_type_script = "uid://tv824ytufeuw"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8u6hy"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.78431374)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="Audio_game_duolingo" type="Control" unique_id=1459793010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_8u6hy")
+script = ExtResource("1_pnlk0")
+dialogue = ExtResource("2_1x2x0")
+questions = Array[ExtResource("3_8u6hy")]([SubResource("Resource_b30by"), SubResource("Resource_1x2x0")])
+
+[node name="bgd" type="TextureRect" parent="." unique_id=1590052004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_2f6ns")
+expand_mode = 2
+
+[node name="Panel" type="Panel" parent="bgd" unique_id=910093996]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -353.0
+offset_top = -182.0
+offset_right = 353.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_8u6hy")
+
+[node name="ExitButton" type="Button" parent="bgd" unique_id=467420827]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -78.0
+offset_right = -25.0
+offset_bottom = -35.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 1
+theme = ExtResource("7_8x8fw")
+text = "sortie 🚪️"
+
+[node name="PanelStart" type="Panel" parent="." unique_id=1581231303]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -295.0
+offset_top = -100.0
+offset_right = 295.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Label" type="Label" parent="PanelStart" unique_id=1845417497]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -279.0
+offset_top = -58.0
+offset_right = 279.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Escute o dialogo e responda às perguntas"
+label_settings = ExtResource("6_dlut5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="PanelStart" unique_id=1359958945]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -40.5
+offset_top = -60.0
+offset_right = 40.5
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme = ExtResource("7_8x8fw")
+text = "commencer"
+
+[connection signal="pressed" from="bgd/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="PanelStart/StartButton" to="." method="_on_start_button_pressed"]

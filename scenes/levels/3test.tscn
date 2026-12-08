@@ -27,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://b6nfllsouo8eg" path="res://assets/sounds/dico_sounds/aliments/viande.mp3" id="25_mc1jp"]
 [ext_resource type="PackedScene" uid="uid://qaju12kiusx0" path="res://scenes/mechanics/porte_progressive/porte_progressive.tscn" id="26_1rvo2"]
 [ext_resource type="PackedScene" uid="uid://30i06scsy373" path="res://scenes/mechanics/porte_progressive/interruptor_wheel_progressive.tscn" id="27_h7kgi"]
+[ext_resource type="PackedScene" uid="uid://dpw14sndlr5lp" path="res://scenes/UI/AudioQuizz/audio_portal_game.tscn" id="28_h7kgi"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t3mkv"]
 panorama = ExtResource("1_uiw71")
@@ -299,6 +300,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.603928, -0.40008408, 3.82
 
 [node name="Interruptor_progressive2" parent="." unique_id=722569026 instance=ExtResource("27_h7kgi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.562735, -0.40008408, -3.0775263)
+
+[node name="Audio_portal_Game" parent="." unique_id=599613317 instance=ExtResource("28_h7kgi")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -17.944988, -0.9000001, 0.022622705)
 
 [editable path="PlatformDrivable"]
 [editable path="PlatformDrivable/AnswerSlab"]
